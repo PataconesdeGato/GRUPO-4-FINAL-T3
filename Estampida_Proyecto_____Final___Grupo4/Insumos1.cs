@@ -181,5 +181,10 @@ namespace Estampida_Proyecto_____Final___Grupo4
             CategoriaInsumos1 ventana = new CategoriaInsumos1();
             ventana.Show();
         }
+
+        private void btnAgregarInsumos_Enter(object sender, EventArgs e)
+        {
+
+        }
     }
 }

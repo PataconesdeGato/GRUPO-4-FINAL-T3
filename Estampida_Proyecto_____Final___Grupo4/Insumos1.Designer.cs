@@ -60,6 +60,7 @@
             this.btnAgregarInsumos.TabIndex = 1;
             this.btnAgregarInsumos.TabStop = false;
             this.btnAgregarInsumos.Text = "Agregar Categorria";
+            this.btnAgregarInsumos.Enter += new System.EventHandler(this.btnAgregarInsumos_Enter);
             // 
             // cbkEstado
             // 

@@ -22,7 +22,7 @@ namespace CAPA_DATOS_
             List<entEmpleado> lista = new List<entEmpleado>();
             try
             {
-                SqlConnection cn = Conexion.Instancia.Conectar(); // Asegúrate de tener tu clase Conexion
+                SqlConnection cn = Conexion.Instancia.Conectar(); 
                 cmd = new SqlCommand("mant.usp_Empleado_Listar", cn);
                 cmd.CommandType = CommandType.StoredProcedure;
                 cn.Open();

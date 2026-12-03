@@ -1,38 +1,24 @@
 ﻿using System;
-<<<<<<< Updated upstream
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-=======
-using System.Data;
-using System.Drawing;
->>>>>>> Stashed changes
 using System.Windows.Forms;
+using CAPA_ENTDIDAD_;
+using CAPA_LOGICA_;
 
 namespace Estampida_Proyecto_____Final___Grupo4
 {
     public partial class PedidoInsumos : Form
     {
-<<<<<<< Updated upstream
-        public PedidoInsumos()
-        {
-            InitializeComponent();
-=======
         private readonly Color ColorOk = Color.FromArgb(22, 101, 52);
 
-        private DataTable insumos;      // insumos bajo el mínimo (viene de la base)
-        private DataRow insumoSel;      // insumo seleccionado en la grilla
-        private bool cargando;          // evita eventos mientras se llena la grilla
+        private DataTable insumos;
+        private DataRow insumoSel;
+        private bool cargando;
 
         public PedidoInsumos()
         {
             InitializeComponent();
 
-            // Los eventos se conectan aquí para no tocar el Designer
             Load += PedidoInsumos_Load;
             txtBuscarInsumo.TextChanged += txtBuscarInsumo_TextChanged;
             dgvInsumos.SelectionChanged += dgvInsumos_SelectionChanged;
@@ -346,7 +332,6 @@ namespace Estampida_Proyecto_____Final___Grupo4
             {
                 MostrarError("No se pudo registrar el pedido: " + ex.Message);
             }
->>>>>>> Stashed changes
         }
 
         // Cancelar: descarta el pedido en curso y deja el formulario limpio

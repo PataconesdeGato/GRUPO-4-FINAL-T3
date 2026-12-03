@@ -1,6 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using CAPA_DATOS_;
 using CAPA_ENTDIDAD_;
-using CAPA_DATOS_;
+using System;
+using System.Collections.Generic;
 
 namespace CAPA_LOGICA_
 {
@@ -30,6 +31,14 @@ namespace CAPA_LOGICA_
         public void DeshabilitarCliente(entCliente cli)
         {
             datCliente.Instancia.DeshabilitarCliente(cli);
+        }
+
+        public entCliente BuscarClientePorDocumento(string documento)
+        {
+            if (string.IsNullOrWhiteSpace(documento))
+                throw new Exception("Ingrese el documento del cliente.");
+
+            return datCliente.Instancia.BuscarClientePorDocumento(documento.Trim());
         }
     }
 }

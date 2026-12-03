@@ -29,5 +29,15 @@ namespace CAPA_LOGICA_
 
             dat_PrePreparacion.Instancia.RegistrarPrePreparacion(pre);
         }
+
+        public void CambiarEstadoPrePreparacion(int idPrePreparacion, string nuevoEstado)
+        {
+            if (idPrePreparacion <= 0)
+                throw new Exception("Seleccione una fila de la tabla primero.");
+            if (string.IsNullOrWhiteSpace(nuevoEstado))
+                throw new Exception("Seleccione un estado válido.");
+
+            dat_PrePreparacion.Instancia.CambiarEstadoPrePreparacion(idPrePreparacion, nuevoEstado);
+        }
     }
 }

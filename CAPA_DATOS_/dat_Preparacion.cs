@@ -48,23 +48,66 @@ namespace CAPA_DATOS_
 
         public Boolean RegistrarPreparacion(ent_Preparacion prep)
         {
-            SqlCommand cmd = null;
-            Boolean inserta = false;
-            try
+            return RegistrarPreparacionConConsumo(prep, null);
+        }
+
+        public Boolean RegistrarPreparacionConConsumo(ent_Preparacion prep, Dictionary<int, decimal> insumosUsados)
+        {
+            using (SqlConnection cn = Conexion.Instancia.Conectar())
             {
-                SqlConnection cn = Conexion.Instancia.Conectar();
-                cmd = new SqlCommand("core.usp_Preparacion_Registrar", cn);
+                cn.Open();
+                using (SqlTransaction tx = cn.BeginTransaction())
+                {
+                    try
+                    {
+                        using (SqlCommand cmd = new SqlCommand("core.usp_Preparacion_Registrar", cn, tx))
+                        {
+                            cmd.CommandType = CommandType.StoredProcedure;
+                            cmd.Parameters.AddWithValue("@idPedido", prep.idPedido);
+                            cmd.Parameters.AddWithValue("@idChef", (object)prep.idChef ?? DBNull.Value);
+                            cmd.Parameters.AddWithValue("@idUsuario", prep.idUsuario);
+                            cmd.ExecuteScalar();
+                        }
+
+                        if (insumosUsados != null)
+                        {
+                            foreach (var item in insumosUsados)
+                            {
+                                if (item.Value <= 0) continue;
+                                using (SqlCommand cmdDesc = new SqlCommand("core.usp_Preparacion_DescontarInsumoCocina", cn, tx))
+                                {
+                                    cmdDesc.CommandType = CommandType.StoredProcedure;
+                                    cmdDesc.Parameters.AddWithValue("@idInsumo", item.Key);
+                                    cmdDesc.Parameters.AddWithValue("@cantidad", item.Value);
+                                    cmdDesc.ExecuteNonQuery();
+                                }
+                            }
+                        }
+
+                        tx.Commit();
+                        return true;
+                    }
+                    catch
+                    {
+                        tx.Rollback();
+                        throw;
+                    }
+                }
+            }
+        }
+
+        public Boolean CambiarEstadoPreparacion(int idPreparacion, string nuevoEstado)
+        {
+            using (SqlConnection cn = Conexion.Instancia.Conectar())
+            using (SqlCommand cmd = new SqlCommand("core.usp_Preparacion_Registrar", cn))
+            {
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@idPedido", prep.idPedido);
-                cmd.Parameters.AddWithValue("@idChef", (object)prep.idChef ?? DBNull.Value);
-                cmd.Parameters.AddWithValue("@idUsuario", prep.idUsuario);
+                cmd.Parameters.AddWithValue("@idPreparacion", idPreparacion);
+                cmd.Parameters.AddWithValue("@estado", nuevoEstado);
                 cn.Open();
                 int i = cmd.ExecuteNonQuery();
-                if (i > 0) inserta = true;
+                return i > 0;
             }
-            catch (Exception e) { throw e; }
-            finally { if (cmd != null) cmd.Connection.Close(); }
-            return inserta;
         }
 
         public DataTable CargarPedidos()
@@ -95,12 +138,19 @@ namespace CAPA_DATOS_
         public DataTable ListarRecetas()
         {
             DataTable dt = new DataTable();
-            using (SqlConnection cn = Conexion.Instancia.Conectar())
+            try
             {
-                SqlDataAdapter da = new SqlDataAdapter("mant.usp_Receta_Listar", cn);
-                da.SelectCommand.CommandType = CommandType.StoredProcedure;
-                da.SelectCommand.Parameters.AddWithValue("@soloActivos", 1);
-                da.Fill(dt);
+                using (SqlConnection cn = Conexion.Instancia.Conectar())
+                {
+                    SqlDataAdapter da = new SqlDataAdapter("mant.usp_Receta_Listar", cn);
+                    da.SelectCommand.CommandType = CommandType.StoredProcedure;
+                    da.SelectCommand.Parameters.AddWithValue("@soloActivos", 1);
+                    da.Fill(dt);
+                }
+            }
+            catch (SqlException)
+            {
+                // El esquema actual no incluye tablas ni SPs de recetas.
             }
             return dt;
         }
@@ -108,12 +158,19 @@ namespace CAPA_DATOS_
         public DataTable ListarRecetaDetalle(int idReceta)
         {
             DataTable dt = new DataTable();
-            using (SqlConnection cn = Conexion.Instancia.Conectar())
+            try
             {
-                SqlDataAdapter da = new SqlDataAdapter("mant.usp_RecetaDetalle_Listar", cn);
-                da.SelectCommand.CommandType = CommandType.StoredProcedure;
-                da.SelectCommand.Parameters.AddWithValue("@idReceta", idReceta);
-                da.Fill(dt);
+                using (SqlConnection cn = Conexion.Instancia.Conectar())
+                {
+                    SqlDataAdapter da = new SqlDataAdapter("mant.usp_RecetaDetalle_Listar", cn);
+                    da.SelectCommand.CommandType = CommandType.StoredProcedure;
+                    da.SelectCommand.Parameters.AddWithValue("@idReceta", idReceta);
+                    da.Fill(dt);
+                }
+            }
+            catch (SqlException)
+            {
+                // El esquema actual no incluye tablas ni SPs de recetas.
             }
             return dt;
         }

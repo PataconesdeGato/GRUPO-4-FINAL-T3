@@ -30,14 +30,14 @@ namespace CAPA_DATOS_
         {
             DataTable dt = new DataTable();
             using (SqlConnection cn = Conexion.Instancia.Conectar())
-            using (SqlDataAdapter da = new SqlDataAdapter(@"
-                SELECT i.idInsumo, i.nombre, i.idCategoriaInsumo, c.nombre AS categoria, i.stockAlmacen
-                FROM mant.Insumo i
-                INNER JOIN mant.CategoriaInsumo c ON c.idCategoriaInsumo = i.idCategoriaInsumo
-                WHERE i.estado = 1
-                ORDER BY i.nombre", cn))
+            using (SqlCommand cmd = new SqlCommand("mant.usp_Insumo_Listar", cn))
             {
-                da.Fill(dt);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@soloActivos", 1);
+                using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                {
+                    da.Fill(dt);
+                }
             }
             return dt;
         }

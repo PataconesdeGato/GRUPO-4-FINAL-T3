@@ -1,3 +1,4 @@
+﻿using CAPA_PRESENTACION_;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -16,8 +17,6 @@ namespace Estampida_Proyecto_____Final___Grupo4
         {
             InitializeComponent();
             OcultarSubMenus();
-<<<<<<< Updated upstream
-=======
             MejorarEsteticaMenu();
         }
 
@@ -45,7 +44,7 @@ namespace Estampida_Proyecto_____Final___Grupo4
         {
             ventana.Show();
             if (ocultarMenu) this.Hide();
->>>>>>> Stashed changes
+
         }
 
         // --- LÓGICA DE MENÚS DESPLEGABLES ---
@@ -110,106 +109,104 @@ namespace Estampida_Proyecto_____Final___Grupo4
 
         // --- BOTONES DE RAMA ---
 
-        // Preparacion de Pedido
+        // Preparación de Pedido (CORE Cocina)
         private void button7_Click(object sender, EventArgs e)
         {
-            // Preparación_de_Pedido ventana = new Preparación_de_Pedido();
-            // ventana.Show();
+            AbrirFormulario(new frmPreparacion());
+        }
+
+        // Pre-preparación (Complementos Cocina)
+        private void button13_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario(new frmPrePreparaciones());
         }
 
         // Mantenedor Empleado
         private void button11_Click_1(object sender, EventArgs e)
         {
-            Empleados ventana = new Empleados();
-            ventana.Show();
+            AbrirFormulario(new Empleados());
         }
 
         private void btn_Venta_a_Pedido_Click(object sender, EventArgs e)
         {
-            //Venta_a_Pedido ventana = new Venta_a_Pedido();
-            //ventana.Show();
+            AbrirFormulario(new Venta_a_Pedido());
         }
 
         private void btn_Inventario_fisico_Click(object sender, EventArgs e)
         {
-            // Inventario_Fisico ventana = new Inventario_Fisico();
-            // ventana.Show();
+            AbrirFormulario(new Inventario_Fisico());
         }
 
         private void Ajuste_Inventario_Click(object sender, EventArgs e)
         {
-            // frmAjusteInventario ventana = new frmAjusteInventario();
-            // ventana.Show();
+            AbrirFormulario(new frmAjusteInventario());
+        }
+
+        private void button8_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario(new frmAbastecimiento());
+        }
+
+        private void button9_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario(new frmModuloSalidaInsumos());
+        }
+
+        private void btnSolicitudInsumos_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario(new FrmSolicitudInsumos());
+        }
+
+        private void btnProveedor_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario(new frmMantenedorProveedor());
         }
 
         private void btnInsumos_Click(object sender, EventArgs e)
         {
-            Insumos1 ventana = new Insumos1();
-            ventana.Show();
+            AbrirFormulario(new Insumos1());
         }
 
         private void btn_Clientes_Click(object sender, EventArgs e)
         {
-            Clientes ventana = new Clientes();
-            ventana.Show();
+            AbrirFormulario(new Clientes());
         }
 
         // --- BOTONES DE LA RAMA MAIN ---
 
         private void btnMantenedorProducto_Click(object sender, EventArgs e)
         {
-            MantenedorProducto mantenedorProducto = new MantenedorProducto();
-            mantenedorProducto.Show();
-            this.Hide();
-        }
-
-        private void button13_Click(object sender, EventArgs e)
-        {
-            MantenedorProductoCategoria mantenedorProductoCategoria = new MantenedorProductoCategoria();
-            mantenedorProductoCategoria.Show();
-            this.Hide();
+            AbrirFormulario(new MantenedorProducto(), true);
         }
 
         private void btnMantenedorMesas_Click(object sender, EventArgs e)
         {
-            Mesas mesas = new Mesas();
-            mesas.Show();
-            this.Hide();
+            AbrirFormulario(new Mesas(), true);
         }
 
         private void button12_Click(object sender, EventArgs e)
         {
-            InformeInsumos informeInsumos = new InformeInsumos();
-            informeInsumos.Show();
-            this.Hide();
+            AbrirFormulario(new InformeInsumos(), true);
         }
 
         private void btnProducto_Click(object sender, EventArgs e)
         {
-            MantenedorProducto mantenedorProducto = new MantenedorProducto();
-            mantenedorProducto.Show();
-            this.Hide();
+            AbrirFormulario(new MantenedorProducto(), true);
         }
 
         private void btn_Mesas_Click(object sender, EventArgs e)
         {
-            Mesas mesas = new Mesas();
-            mesas.Show();
-            this.Hide();
+            AbrirFormulario(new Mesas(), true);
         }
 
         private void button12_Click_1(object sender, EventArgs e)
         {
-            InformeInsumos mesas = new InformeInsumos();
-            mesas.Show();
-            this.Hide();
+            AbrirFormulario(new InformeInsumos(), true);
         }
 
         private void button5_Click(object sender, EventArgs e)
         {
-            ReservaMesa mesas = new ReservaMesa();
-            mesas.Show();
-            this.Hide();
+            AbrirFormulario(new ReservaMesa(), true);
         }
     }
 }

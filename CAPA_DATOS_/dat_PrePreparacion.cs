@@ -67,5 +67,25 @@ namespace CAPA_DATOS_
             finally { if (cmd != null) cmd.Connection.Close(); }
             return inserta;
         }
+
+        public Boolean CambiarEstadoPrePreparacion(int idPrePreparacion, string nuevoEstado)
+        {
+            SqlCommand cmd = null;
+            Boolean actualiza = false;
+            try
+            {
+                SqlConnection cn = Conexion.Instancia.Conectar();
+                cmd = new SqlCommand("core.usp_PrePreparaciones_Registrar", cn);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@idPrePreparacion", idPrePreparacion);
+                cmd.Parameters.AddWithValue("@estado", nuevoEstado);
+                cn.Open();
+                int i = cmd.ExecuteNonQuery();
+                if (i > 0) actualiza = true;
+            }
+            catch (Exception e) { throw e; }
+            finally { if (cmd != null) cmd.Connection.Close(); }
+            return actualiza;
+        }
     }
 }

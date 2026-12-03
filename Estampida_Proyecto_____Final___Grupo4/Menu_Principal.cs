@@ -42,9 +42,9 @@ namespace Estampida_Proyecto_____Final___Grupo4
 
         private void AbrirFormulario(Form ventana, bool ocultarMenu = false)
         {
-            UITheme.AplicarTema(ventana);
             ventana.Show();
             if (ocultarMenu) this.Hide();
+
         }
 
         // --- LÓGICA DE MENÚS DESPLEGABLES ---

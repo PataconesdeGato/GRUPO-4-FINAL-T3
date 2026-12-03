@@ -77,8 +77,8 @@
             // 
             // pnlPrincipal
             // 
-            this.pnlPrincipal.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.pnlPrincipal.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlPrincipal.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(249)))), ((int)(((byte)(250)))));
             this.pnlPrincipal.Controls.Add(this.spcMesasDia);
@@ -92,8 +92,8 @@
             // 
             // spcMesasDia
             // 
-            this.spcMesasDia.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.spcMesasDia.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.spcMesasDia.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.spcMesasDia.Location = new System.Drawing.Point(8, 54);
@@ -128,8 +128,8 @@
             // 
             this.dgvReservasMesaDia.AllowUserToAddRows = false;
             this.dgvReservasMesaDia.AllowUserToDeleteRows = false;
-            this.dgvReservasMesaDia.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.dgvReservasMesaDia.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvReservasMesaDia.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvReservasMesaDia.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(249)))), ((int)(((byte)(250)))));
@@ -145,7 +145,7 @@
             // 
             // lblInfoMesa
             // 
-            this.lblInfoMesa.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.lblInfoMesa.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblInfoMesa.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.lblInfoMesa.Location = new System.Drawing.Point(12, 38);
@@ -205,8 +205,8 @@
             // 
             // pnlCliente
             // 
-            this.pnlCliente.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.pnlCliente.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlCliente.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(249)))), ((int)(((byte)(250)))));
             this.pnlCliente.Controls.Add(this.btnSiguienteCliente);
@@ -252,7 +252,7 @@
             // 
             // pnlDatosCliente
             // 
-            this.pnlDatosCliente.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.pnlDatosCliente.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlDatosCliente.BackColor = System.Drawing.Color.White;
             this.pnlDatosCliente.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -321,7 +321,7 @@
             // 
             // txtNombreCliente
             // 
-            this.txtNombreCliente.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.txtNombreCliente.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtNombreCliente.BackColor = System.Drawing.Color.White;
             this.txtNombreCliente.BorderStyle = System.Windows.Forms.BorderStyle.None;
@@ -359,7 +359,7 @@
             // 
             // pnlSeparador
             // 
-            this.pnlSeparador.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.pnlSeparador.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlSeparador.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(226)))), ((int)(((byte)(230)))));
             this.pnlSeparador.Location = new System.Drawing.Point(20, 50);
@@ -446,8 +446,8 @@
             // 
             // pnlReservaFusion
             // 
-            this.pnlReservaFusion.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.pnlReservaFusion.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlReservaFusion.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(249)))), ((int)(((byte)(250)))));
             this.pnlReservaFusion.Controls.Add(this.pnlPieFusion);
@@ -470,7 +470,7 @@
             // 
             // pnlPieFusion
             // 
-            this.pnlPieFusion.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            this.pnlPieFusion.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlPieFusion.BackColor = System.Drawing.Color.White;
             this.pnlPieFusion.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -533,8 +533,8 @@
             // 
             // flpMesasDisponibles
             // 
-            this.flpMesasDisponibles.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.flpMesasDisponibles.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.flpMesasDisponibles.AutoScroll = true;
             this.flpMesasDisponibles.BackColor = System.Drawing.Color.White;
@@ -558,28 +558,16 @@
             this.btnVerDisponibles.Text = "Ver mesas disponibles";
             this.btnVerDisponibles.UseVisualStyleBackColor = false;
             // 
-            // nudComensales
+            // lblHora
             // 
             this.nudComensales.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.nudComensales.Location = new System.Drawing.Point(596, 49);
-            this.nudComensales.Maximum = new decimal(new int[] {
-            50,
-            0,
-            0,
-            0});
-            this.nudComensales.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
+            this.nudComensales.Maximum = new decimal(new int[] { 50, 0, 0, 0 });
+            this.nudComensales.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             this.nudComensales.Name = "nudComensales";
             this.nudComensales.Size = new System.Drawing.Size(60, 23);
             this.nudComensales.TabIndex = 6;
-            this.nudComensales.Value = new decimal(new int[] {
-            2,
-            0,
-            0,
-            0});
+            this.nudComensales.Value = new decimal(new int[] { 2, 0, 0, 0 });
             // 
             // lblComensales
             // 
@@ -691,7 +679,6 @@
             this.pnlPieFusion.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudComensales)).EndInit();
             this.ResumeLayout(false);
-
         }
 
         #endregion

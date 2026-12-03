@@ -109,12 +109,9 @@ namespace CAPA_DATOS_
 
         public entCliente BuscarClientePorDocumento(string documento)
         {
-            SqlCommand cmd = null;
-            entCliente cli = null;
-            try
+            using (SqlConnection cn = Conexion.Instancia.Conectar())
+            using (SqlCommand cmd = new SqlCommand("mant.usp_Cliente_BuscarPorDocumento", cn))
             {
-                SqlConnection cn = Conexion.Instancia.Conectar();
-                cmd = new SqlCommand("mant.usp_Cliente_BuscarPorDocumento", cn);
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@documentoIdentidad", documento);
                 cn.Open();
@@ -122,18 +119,18 @@ namespace CAPA_DATOS_
                 {
                     if (dr.Read())
                     {
-                        cli = new entCliente();
-                        cli.idCliente = Convert.ToInt32(dr["idCliente"]);
-                        cli.dni = dr["documentoIdentidad"].ToString();
-                        cli.nombres = dr["nombres"].ToString();
-                        cli.telefono = dr["telefono"] == DBNull.Value ? "" : dr["telefono"].ToString();
-                        cli.estado = Convert.ToBoolean(dr["estado"]);
+                        return new entCliente
+                        {
+                            idCliente = Convert.ToInt32(dr["idCliente"]),
+                            dni = dr["documentoIdentidad"].ToString(),
+                            nombres = dr["nombres"].ToString(),
+                            telefono = dr["telefono"] == DBNull.Value ? "" : dr["telefono"].ToString(),
+                            estado = Convert.ToBoolean(dr["estado"])
+                        };
                     }
                 }
             }
-            catch (Exception e) { throw e; }
-            finally { if (cmd != null && cmd.Connection != null) cmd.Connection.Close(); }
-            return cli;
+            return null;
         }
     }
 }

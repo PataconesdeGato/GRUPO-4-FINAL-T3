@@ -170,6 +170,26 @@ namespace CAPA_DATOS_
             return EjecutarSoloId("core.usp_Reserva_Anular", idReserva);
         }
 
+        // Validación de vale para Venta a Pedido
+        public DataRow BuscarReservaPorCodigoParaVenta(string codigoVale)
+        {
+            DataTable dt = new DataTable();
+            using (SqlConnection cn = Conexion.Instancia.Conectar())
+            using (SqlDataAdapter da = new SqlDataAdapter(@"
+                SELECT TOP 1 r.idReserva, r.codigoVale, r.idCliente, c.nombres AS cliente,
+                       rm.idMesa, m.numero AS numeroMesa, r.estado
+                FROM core.Reserva r
+                INNER JOIN mant.Cliente c ON c.idCliente = r.idCliente
+                INNER JOIN core.ReservaMesa rm ON rm.idReserva = r.idReserva AND rm.esPrincipal = 1
+                INNER JOIN mant.Mesa m ON m.idMesa = rm.idMesa
+                WHERE r.codigoVale = @codigo", cn))
+            {
+                da.SelectCommand.Parameters.AddWithValue("@codigo", codigoVale.Trim());
+                da.Fill(dt);
+            }
+            return dt.Rows.Count > 0 ? dt.Rows[0] : null;
+        }
+
         #endregion metodos
 
         #region auxiliares
@@ -198,8 +218,6 @@ namespace CAPA_DATOS_
             }
         }
 
-        // 50030-50036 (registrar) y 50040-50042 (llegada/anular) son los THROW
-        // de los SP: el mensaje ya viene en español y listo para mostrar.
         private static Exception Traducir(SqlException e)
         {
             if ((e.Number >= 50030 && e.Number <= 50036) ||

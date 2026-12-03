@@ -1,7 +1,6 @@
-﻿using CAPA_DATOS_;
+﻿using System.Collections.Generic;
 using CAPA_ENTDIDAD_;
-using System;
-using System.Collections.Generic;
+using CAPA_DATOS_;
 
 namespace CAPA_LOGICA_
 {
@@ -35,9 +34,7 @@ namespace CAPA_LOGICA_
 
         public entCliente BuscarClientePorDocumento(string documento)
         {
-            if (string.IsNullOrWhiteSpace(documento))
-                throw new Exception("Ingrese el documento del cliente.");
-
+            if (string.IsNullOrWhiteSpace(documento)) return null;
             return datCliente.Instancia.BuscarClientePorDocumento(documento.Trim());
         }
     }

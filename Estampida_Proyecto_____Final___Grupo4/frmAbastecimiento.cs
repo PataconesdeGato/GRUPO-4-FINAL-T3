@@ -19,15 +19,15 @@ namespace Estampida_Proyecto_____Final___Grupo4
 
         private void btnCoreOrden_Click(object sender, EventArgs e)
         {
-            // Abre el Formulario del Core 1
             frmOrdenCompra frm = new frmOrdenCompra();
+            UITheme.AplicarTema(frm);
             frm.ShowDialog();
         }
 
         private void btnCoreIngreso_Click(object sender, EventArgs e)
         {
-            // Abre el Formulario del Core 2
             frmIngresoInsumos frm = new frmIngresoInsumos();
+            UITheme.AplicarTema(frm);
             frm.ShowDialog();
         }
 

@@ -11,14 +11,12 @@ namespace Estampida_Proyecto_____Final___Grupo4
 {
     public partial class ReservaMesa : Form
     {
-        // Estado del formulario
         private List<entMesaEstado> _mesasMapa = new List<entMesaEstado>();
         private entMesaEstado _mesaSeleccionada;
         private List<entReservaMesaDia> _reservasMesa = new List<entReservaMesaDia>();
         private entCliente _clienteActual;
         private readonly List<entMesas> _mesasFusionadas = new List<entMesas>();
 
-        // Menú contextual del grid (clic derecho sobre una reserva)
         private ContextMenuStrip _menuReserva;
         private ToolStripMenuItem _mnuLlegada;
         private ToolStripMenuItem _mnuAnular;
@@ -50,6 +48,7 @@ namespace Estampida_Proyecto_____Final___Grupo4
         private void ConfigurarGrid()
         {
             dgvReservasMesaDia.AutoGenerateColumns = true;
+            UITheme.EstilizarGrid(dgvReservasMesaDia);
         }
 
         private void ConfigurarMenuReserva()
@@ -70,13 +69,11 @@ namespace Estampida_Proyecto_____Final___Grupo4
             cmbHora.Items.Clear();
             cmbHoraFin.Items.Clear();
 
-            // Inicio: 11:00 a 22:30
             for (int h = 11; h <= 22; h++)
             {
                 cmbHora.Items.Add($"{h:00}:00");
                 cmbHora.Items.Add($"{h:00}:30");
             }
-            // Fin: 12:00 a 23:30
             for (int h = 12; h <= 23; h++)
             {
                 cmbHoraFin.Items.Add($"{h:00}:00");
@@ -85,7 +82,6 @@ namespace Estampida_Proyecto_____Final___Grupo4
             SeleccionarHoraPorDefecto();
         }
 
-        // Si la fecha es hoy, propone la siguiente media hora; si no, 13:00
         private void SeleccionarHoraPorDefecto()
         {
             if (cmbHora.Items.Count == 0) return;
@@ -106,7 +102,6 @@ namespace Estampida_Proyecto_____Final___Grupo4
             SugerirHoraFin();
         }
 
-        // Propone fin = inicio + 2 h (el usuario puede cambiarlo)
         private void SugerirHoraFin()
         {
             if (cmbHora.SelectedIndex < 0 || cmbHoraFin.Items.Count == 0) return;
@@ -120,7 +115,6 @@ namespace Estampida_Proyecto_____Final___Grupo4
 
         private void EnlazarEventos()
         {
-            // Panel principal
             btnNuevaReserva.Click += (s, e) =>
             {
                 LimpiarPanelCliente();
@@ -129,14 +123,12 @@ namespace Estampida_Proyecto_____Final___Grupo4
             };
             dgvReservasMesaDia.CellMouseDown += DgvReservas_CellMouseDown;
 
-            // Panel cliente
             btnAtrasCliente.Click += (s, e) => MostrarPanel(pnlPrincipal);
             btnBuscarCliente.Click += BtnBuscarCliente_Click;
             btnAbrirMantenedorCliente.Click += BtnAbrirMantenedorCliente_Click;
             btnSiguienteCliente.Click += BtnSiguienteCliente_Click;
             txtDni.TextChanged += (s, e) =>
             {
-                // Si cambia el documento, el cliente consultado deja de ser válido
                 if (_clienteActual != null) LimpiarDatosCliente();
             };
             txtDni.KeyDown += (s, e) =>
@@ -148,12 +140,10 @@ namespace Estampida_Proyecto_____Final___Grupo4
                 }
             };
 
-            // Panel reserva y fusión
             btnAtrasReserva.Click += (s, e) => MostrarPanel(pnlCliente);
             btnVerDisponibles.Click += BtnVerDisponibles_Click;
             btnRegistrarReserva.Click += BtnRegistrarReserva_Click;
             nudComensales.ValueChanged += (s, e) => ActualizarSumaFusion();
-            // Si cambia fecha u hora, la lista de disponibles ya no sirve
             dtpFecha.ValueChanged += (s, e) => ReiniciarDisponibles();
             cmbHora.SelectedIndexChanged += (s, e) => { SugerirHoraFin(); ReiniciarDisponibles(); };
             cmbHoraFin.SelectedIndexChanged += (s, e) => ReiniciarDisponibles();
@@ -210,10 +200,11 @@ namespace Estampida_Proyecto_____Final___Grupo4
                     Height = 90,
                     Margin = new Padding(8),
                     FlatStyle = FlatStyle.Flat,
+                    Cursor = Cursors.Hand,
                     Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
                     ForeColor = Color.White,
                     BackColor = mesa.OcupadaHoy ? Color.Firebrick : Color.FromArgb(46, 160, 67),
-                    Text = $"Mesa {mesa.Numero:00}\nCap: {mesa.Capacidad} | {mesa.Ubicacion ?? "-"}\n{(mesa.OcupadaHoy ? "OCUPADA HOY" : "LIBRE")}",
+                    Text = $"Mesa {mesa.Numero:00}\nCap: {mesa.Capacidad} | {mesa.Ubicacion ?? "-"}\n{(mesa.OcupadaHoy ? "OCUPADA AHORA" : "LIBRE")}",
                     Tag = mesa
                 };
                 btnMesa.FlatAppearance.BorderSize = 1;
@@ -243,7 +234,6 @@ namespace Estampida_Proyecto_____Final___Grupo4
         {
             _mesaSeleccionada = mesa;
 
-            // Resalta la mesa elegida
             foreach (Control c in flpMapaMesas.Controls)
             {
                 Button b = c as Button;
@@ -272,7 +262,7 @@ namespace Estampida_Proyecto_____Final___Grupo4
             lblDetalleMesaTitulo.Text = $"Mesa {_mesaSeleccionada.Numero:00} — {_mesaSeleccionada.Ubicacion ?? "Sin ubicación"}";
             lblInfoMesa.Text =
                 $"Capacidad: {_mesaSeleccionada.Capacidad} personas\n" +
-                $"Estado hoy ({DateTime.Today:dd/MM/yyyy}): {(_mesaSeleccionada.OcupadaHoy ? "Ocupada / Con reserva" : "Disponible")}\n" +
+                $"Estado ahora: {(_mesaSeleccionada.OcupadaHoy ? "Ocupada (reserva en curso)" : "Libre")}\n" +
                 $"Reservas registradas hoy: {_reservasMesa.Count}";
 
             dgvReservasMesaDia.DataSource = null;
@@ -301,8 +291,6 @@ namespace Estampida_Proyecto_____Final___Grupo4
             col.FillWeight = peso;
             col.DisplayIndex = orden;
         }
-
-        // ---- Menú contextual: marcar llegada / anular ----
 
         private entReservaMesaDia ReservaSeleccionada()
         {
@@ -377,7 +365,6 @@ namespace Estampida_Proyecto_____Final___Grupo4
             LimpiarDatosCliente();
         }
 
-        // Limpia la tarjeta (no toca el DNI escrito)
         private void LimpiarDatosCliente()
         {
             _clienteActual = null;
@@ -443,13 +430,14 @@ namespace Estampida_Proyecto_____Final___Grupo4
 
         private void BtnAbrirMantenedorCliente_Click(object sender, EventArgs e)
         {
-            // TODO: reemplaza por el nombre real de tu formulario de mantenedor, por ejemplo:
-            // using (var frm = new frmCliente()) { frm.ShowDialog(this); }
-            // Al volver, se vuelve a buscar el DNI escrito para traer al cliente recién creado.
-            MessageBox.Show("Aquí abrirás tu formulario de Mantenedor de Cliente.", "Pendiente",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            using (var frm = new Clientes())
+            {
+                UITheme.AplicarTema(frm);
+                frm.ShowDialog(this);
+            }
 
-            // if (txtDni.Text.Trim().Length > 0) BtnBuscarCliente_Click(sender, EventArgs.Empty);
+            if (txtDni.Text.Trim().Length > 0)
+                BtnBuscarCliente_Click(sender, EventArgs.Empty);
         }
 
         private void BtnSiguienteCliente_Click(object sender, EventArgs e)

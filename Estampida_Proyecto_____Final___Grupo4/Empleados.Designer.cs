@@ -23,9 +23,9 @@
             this.label7 = new System.Windows.Forms.Label();
             this.txtTelefono = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
-            this.txtTurno = new System.Windows.Forms.TextBox();
+            this.cmbTurno = new System.Windows.Forms.ComboBox();
             this.label5 = new System.Windows.Forms.Label();
-            this.txtCargo = new System.Windows.Forms.TextBox();
+            this.cmbCargo = new System.Windows.Forms.ComboBox();
             this.label4 = new System.Windows.Forms.Label();
             this.txtNombres = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
@@ -52,9 +52,9 @@
             this.grupBoxDatos.Controls.Add(this.label7);
             this.grupBoxDatos.Controls.Add(this.txtTelefono);
             this.grupBoxDatos.Controls.Add(this.label6);
-            this.grupBoxDatos.Controls.Add(this.txtTurno);
+            this.grupBoxDatos.Controls.Add(this.cmbTurno);
             this.grupBoxDatos.Controls.Add(this.label5);
-            this.grupBoxDatos.Controls.Add(this.txtCargo);
+            this.grupBoxDatos.Controls.Add(this.cmbCargo);
             this.grupBoxDatos.Controls.Add(this.label4);
             this.grupBoxDatos.Controls.Add(this.txtNombres);
             this.grupBoxDatos.Controls.Add(this.label3);
@@ -117,12 +117,22 @@
             this.label3.TabIndex = 4;
             this.label3.Text = "Nombres:";
             // 
-            // txtCargo
+            // cmbCargo
             // 
-            this.txtCargo.Location = new System.Drawing.Point(120, 110);
-            this.txtCargo.Name = "txtCargo";
-            this.txtCargo.Size = new System.Drawing.Size(150, 22);
-            this.txtCargo.TabIndex = 7;
+            this.cmbCargo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbCargo.FormattingEnabled = true;
+            this.cmbCargo.Items.AddRange(new object[] {
+            "Chef",
+            "JefeCocina",
+            "Mesero",
+            "Almacenero",
+            "JefeAlmacen",
+            "Recepcionista",
+            "Administrador"});
+            this.cmbCargo.Location = new System.Drawing.Point(120, 110);
+            this.cmbCargo.Name = "cmbCargo";
+            this.cmbCargo.Size = new System.Drawing.Size(150, 24);
+            this.cmbCargo.TabIndex = 7;
             // 
             // label4
             // 
@@ -133,12 +143,18 @@
             this.label4.TabIndex = 6;
             this.label4.Text = "Cargo:";
             // 
-            // txtTurno
+            // cmbTurno
             // 
-            this.txtTurno.Location = new System.Drawing.Point(340, 110);
-            this.txtTurno.Name = "txtTurno";
-            this.txtTurno.Size = new System.Drawing.Size(120, 22);
-            this.txtTurno.TabIndex = 9;
+            this.cmbTurno.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbTurno.FormattingEnabled = true;
+            this.cmbTurno.Items.AddRange(new object[] {
+            "Manana",
+            "Tarde",
+            "Noche"});
+            this.cmbTurno.Location = new System.Drawing.Point(340, 110);
+            this.cmbTurno.Name = "cmbTurno";
+            this.cmbTurno.Size = new System.Drawing.Size(120, 24);
+            this.cmbTurno.TabIndex = 9;
             // 
             // label5
             // 
@@ -300,9 +316,9 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.TextBox txtNombres;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.TextBox txtCargo;
+        private System.Windows.Forms.ComboBox cmbCargo;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.TextBox txtTurno;
+        private System.Windows.Forms.ComboBox cmbTurno;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.TextBox txtTelefono;
         private System.Windows.Forms.Label label7;

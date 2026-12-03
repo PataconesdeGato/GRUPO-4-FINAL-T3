@@ -29,7 +29,7 @@ namespace CAPA_DATOS_
                 {
                     ent_Categori_Insumos cat = new ent_Categori_Insumos();
                     cat.idCategoriaInsumo = Convert.ToInt32(dr["idCategoriaInsumo"]);
-                    cat.descripcion = dr["descripcion"].ToString();
+                    cat.descripcion = dr["nombre"].ToString();
                     cat.estado = Convert.ToBoolean(dr["estado"]);
                     lista.Add(cat);
                 }
@@ -48,7 +48,7 @@ namespace CAPA_DATOS_
                 SqlConnection cn = Conexion.Instancia.Conectar();
                 cmd = new SqlCommand("mant.usp_CategoriaInsumo_Insertar", cn);
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@descripcion", cat.descripcion);
+                cmd.Parameters.AddWithValue("@nombre", cat.descripcion);
                 cn.Open();
                 int i = cmd.ExecuteNonQuery();
                 if (i > 0) inserta = true;
@@ -68,7 +68,7 @@ namespace CAPA_DATOS_
                 cmd = new SqlCommand("mant.usp_CategoriaInsumo_Editar", cn);
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@idCategoriaInsumo", cat.idCategoriaInsumo);
-                cmd.Parameters.AddWithValue("@descripcion", cat.descripcion);
+                cmd.Parameters.AddWithValue("@nombre", cat.descripcion);
                 cmd.Parameters.AddWithValue("@estado", cat.estado);
                 cn.Open();
                 int i = cmd.ExecuteNonQuery();

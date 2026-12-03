@@ -1,7 +1,11 @@
+IF DB_ID(N'LaESTAMPIDA') IS NOT NULL
+BEGIN
+    ALTER DATABASE LaESTAMPIDA SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    DROP DATABASE LaESTAMPIDA;
+END;
+GO
 
-
-IF DB_ID(N'LaESTAMPIDA') IS NULL
-    CREATE DATABASE LaESTAMPIDA;
+CREATE DATABASE LaESTAMPIDA;
 GO
 USE LaESTAMPIDA;
 GO
@@ -14,6 +18,8 @@ GO
 /* =====================================================================
    MANTENEDORES
    ===================================================================== */
+
+   /* ===================== MESAS (20) ===================== */
 
 CREATE TABLE mant.CategoriaProducto (
     idCategoriaProducto INT IDENTITY(1,1) CONSTRAINT PK_CategoriaProducto PRIMARY KEY,
@@ -120,19 +126,25 @@ CREATE TABLE mant.RecetaDetalle (
    PROCESOS CORE
    ===================================================================== */
 
--- CORE 1: Registrar reserva
+-- CORE 1: Registrar reserva (rango inicio/fin + fusión de mesas, sin idUsuario)
 CREATE TABLE core.Reserva (
     idReserva        INT IDENTITY(1,1) CONSTRAINT PK_Reserva PRIMARY KEY,
     codigoVale       VARCHAR(20) NOT NULL CONSTRAINT UQ_Reserva_vale UNIQUE,
-    fecha            DATE NOT NULL,
-    hora             TIME(0) NOT NULL,
-    numeroComensales INT NOT NULL CONSTRAINT CK_Reserva_comensales CHECK (numeroComensales > 0),
     idCliente        INT NOT NULL CONSTRAINT FK_Reserva_Cliente REFERENCES mant.Cliente (idCliente),
-    idMesa           INT NOT NULL CONSTRAINT FK_Reserva_Mesa REFERENCES mant.Mesa (idMesa),
-    idUsuario        INT NOT NULL CONSTRAINT FK_Reserva_Usuario REFERENCES mant.Usuario (idUsuario),
+    numeroComensales INT NOT NULL CONSTRAINT CK_Reserva_comensales CHECK (numeroComensales > 0),
+    fechaHoraInicio  DATETIME2(0) NOT NULL,
+    fechaHoraFin     DATETIME2(0) NOT NULL,
     estado           VARCHAR(15) NOT NULL DEFAULT 'Registrada'
                      CONSTRAINT CK_Reserva_estado CHECK (estado IN ('Registrada','Atendida','Anulada','Inasistencia')),
-    fechaRegistro    DATETIME2(0) NOT NULL DEFAULT SYSDATETIME()
+    fechaRegistro    DATETIME2(0) NOT NULL DEFAULT SYSDATETIME(),
+    CONSTRAINT CK_Reserva_rango CHECK (DATEDIFF(MINUTE, fechaHoraInicio, fechaHoraFin) >= 60)
+);
+
+CREATE TABLE core.ReservaMesa (
+    idReserva   INT NOT NULL CONSTRAINT FK_ReservaMesa_Reserva REFERENCES core.Reserva (idReserva),
+    idMesa      INT NOT NULL CONSTRAINT FK_ReservaMesa_Mesa    REFERENCES mant.Mesa (idMesa),
+    esPrincipal BIT NOT NULL DEFAULT 0,
+    CONSTRAINT PK_ReservaMesa PRIMARY KEY (idReserva, idMesa)
 );
 
 -- CORE 2: Registrar pedido (venta)
@@ -332,20 +344,19 @@ CREATE TABLE core.AjusteInventario (
    ÍNDICES
    ===================================================================== */
 
-CREATE INDEX IX_Reserva_Fecha_Mesa          ON core.Reserva (fecha, idMesa) INCLUDE (estado);
-CREATE INDEX IX_Pedido_Fecha                ON core.Pedido (fecha) INCLUDE (idMesa, estado);
-CREATE INDEX IX_Pedido_Mesa_Estado          ON core.Pedido (idMesa, estado);
-CREATE INDEX IX_PedidoInsumos_Estado        ON core.PedidoInsumos (estado, fecha);
+CREATE INDEX IX_Reserva_Rango              ON core.Reserva (fechaHoraInicio, fechaHoraFin) INCLUDE (estado, idCliente, numeroComensales);
+CREATE INDEX IX_ReservaMesa_Mesa           ON core.ReservaMesa (idMesa) INCLUDE (esPrincipal);
+CREATE INDEX IX_Pedido_Fecha                 ON core.Pedido (fecha) INCLUDE (idMesa, estado);
+CREATE INDEX IX_Pedido_Mesa_Estado           ON core.Pedido (idMesa, estado);
+CREATE INDEX IX_PedidoInsumos_Estado         ON core.PedidoInsumos (estado, fecha);
 CREATE INDEX IX_OrdenCompra_Proveedor_Estado ON core.OrdenCompra (idProveedor, estado);
-CREATE INDEX IX_IngresoInsumos_OrdenCompra  ON core.IngresoInsumos (idOrdenCompra);
-CREATE INDEX IX_Insumo_Categoria            ON mant.Insumo (idCategoriaInsumo);
-CREATE INDEX IX_Producto_Categoria          ON mant.Producto (idCategoriaProducto);
+CREATE INDEX IX_IngresoInsumos_OrdenCompra   ON core.IngresoInsumos (idOrdenCompra);
+CREATE INDEX IX_Insumo_Categoria             ON mant.Insumo (idCategoriaInsumo);
+CREATE INDEX IX_Producto_Categoria           ON mant.Producto (idCategoriaProducto);
 GO
 
 /* =====================================================================
    PROCEDIMIENTOS ALMACENADOS - MANTENEDORES
-   Patrón por entidad: Listar, Insertar, Editar, Deshabilitar
-   (Deshabilitar = baja lógica, estado = 0; no se borra historial)
    ===================================================================== */
 
 /* ---------- CategoriaProducto ---------- */
@@ -509,6 +520,17 @@ BEGIN
     FROM mant.Cliente
     WHERE @soloActivos = 0 OR estado = 1
     ORDER BY nombres;
+END;
+GO
+
+CREATE OR ALTER PROCEDURE mant.usp_Cliente_BuscarPorDocumento
+    @documentoIdentidad VARCHAR(15)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT idCliente, documentoIdentidad, nombres, telefono, estado
+    FROM mant.Cliente
+    WHERE documentoIdentidad = @documentoIdentidad AND estado = 1;
 END;
 GO
 
@@ -827,7 +849,6 @@ BEGIN
 END;
 GO
 
--- Los stocks no se editan aquí: solo cambian con los procesos CORE (ingreso, salida, nota, ajuste).
 CREATE OR ALTER PROCEDURE mant.usp_Insumo_Editar
     @idInsumo INT,
     @codigo VARCHAR(20),
@@ -908,7 +929,7 @@ BEGIN
 END;
 GO
 
-/* ---------- RecetaDetalle (insumos de cada receta) ---------- */
+/* ---------- RecetaDetalle ---------- */
 CREATE OR ALTER PROCEDURE mant.usp_RecetaDetalle_Listar
     @idReceta INT
 AS
@@ -954,5 +975,670 @@ BEGIN
     IF NOT EXISTS (SELECT 1 FROM mant.RecetaDetalle WHERE idRecetaDetalle = @idRecetaDetalle)
         THROW 50001, N'El insumo de la receta no existe.', 1;
     DELETE FROM mant.RecetaDetalle WHERE idRecetaDetalle = @idRecetaDetalle;
+END;
+GO
+
+/* =====================================================================
+   PROCEDIMIENTOS ALMACENADOS - CORE RESERVAS (SIN idUsuario)
+   ===================================================================== */
+
+-- Vista principal: todas las mesas activas y si están ocupadas hoy
+CREATE OR ALTER PROCEDURE core.usp_Reserva_EstadoMesasHoy
+    @fechaHoy DATE = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET @fechaHoy = ISNULL(@fechaHoy, CAST(SYSDATETIME() AS DATE));
+
+    SELECT
+        m.idMesa,
+        m.numero,
+        m.capacidad,
+        m.ubicacion,
+        m.estado,
+        CASE
+            WHEN EXISTS (
+                SELECT 1
+                FROM core.ReservaMesa rm
+                INNER JOIN core.Reserva r ON r.idReserva = rm.idReserva
+                WHERE rm.idMesa = m.idMesa
+                  AND CAST(r.fechaHoraInicio AS DATE) = @fechaHoy
+                  AND r.estado IN ('Registrada', 'Atendida')
+            ) THEN 1
+            ELSE 0
+        END AS ocupadaHoy
+    FROM mant.Mesa m
+    WHERE m.estado = 1
+    ORDER BY m.numero;
+END;
+GO
+
+-- Vista principal: reservas de una mesa en una fecha específica (por defecto hoy)
+CREATE OR ALTER PROCEDURE core.usp_Reserva_ListarPorMesaYFecha
+    @idMesa INT,
+    @fecha  DATE = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET @fecha = ISNULL(@fecha, CAST(SYSDATETIME() AS DATE));
+
+    SELECT
+        r.idReserva,
+        r.codigoVale,
+        c.documentoIdentidad,
+        c.nombres AS cliente,
+        r.numeroComensales,
+        CONVERT(VARCHAR(5), r.fechaHoraInicio, 108) + ' - ' + CONVERT(VARCHAR(5), r.fechaHoraFin, 108) AS horario,
+        r.fechaHoraInicio,
+        r.fechaHoraFin,
+        r.estado,
+        rm.esPrincipal,
+        (
+            SELECT COUNT(1)
+            FROM core.ReservaMesa rm2
+            WHERE rm2.idReserva = r.idReserva
+        ) AS totalMesasFusionadas,
+        CASE
+            WHEN r.estado = 'Registrada' AND SYSDATETIME() >= DATEADD(MINUTE, 15, r.fechaHoraInicio) THEN 1
+            ELSE 0
+        END AS puedeAnular
+    FROM core.ReservaMesa rm
+    INNER JOIN core.Reserva r ON r.idReserva = rm.idReserva
+    INNER JOIN mant.Cliente c ON c.idCliente = r.idCliente
+    WHERE rm.idMesa = @idMesa
+      AND CAST(r.fechaHoraInicio AS DATE) = @fecha
+    ORDER BY r.fechaHoraInicio, r.idReserva;
+END;
+GO
+
+-- Mesas libres durante TODO el rango [fechaHoraInicio, fechaHoraFin)
+CREATE OR ALTER PROCEDURE core.usp_Reserva_MesasDisponibles
+    @fechaHoraInicio DATETIME2(0),
+    @fechaHoraFin    DATETIME2(0)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT m.idMesa, m.numero, m.capacidad, m.ubicacion, m.estado
+    FROM mant.Mesa m
+    WHERE m.estado = 1
+      AND NOT EXISTS (
+            SELECT 1
+            FROM core.ReservaMesa rm
+            INNER JOIN core.Reserva r ON r.idReserva = rm.idReserva
+            WHERE rm.idMesa = m.idMesa
+              AND r.estado IN ('Registrada','Atendida')
+              AND r.fechaHoraInicio < @fechaHoraFin
+              AND r.fechaHoraFin    > @fechaHoraInicio)
+    ORDER BY m.numero;
+END;
+GO
+
+-- Registrar reserva con 1 o varias mesas (fusión atómica)
+CREATE OR ALTER PROCEDURE core.usp_Reserva_Registrar
+    @idCliente        INT,
+    @numeroComensales INT,
+    @fechaHoraInicio  DATETIME2(0),
+    @fechaHoraFin     DATETIME2(0),
+    @idsMesas         VARCHAR(200)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+
+    DECLARE @mesas TABLE (idMesa INT PRIMARY KEY);
+    INSERT INTO @mesas (idMesa)
+    SELECT DISTINCT CAST(LTRIM(RTRIM(value)) AS INT)
+    FROM STRING_SPLIT(@idsMesas, ',')
+    WHERE LTRIM(RTRIM(value)) <> '';
+
+    IF NOT EXISTS (SELECT 1 FROM @mesas)
+        THROW 50030, N'Debe seleccionar al menos una mesa.', 1;
+    IF NOT EXISTS (SELECT 1 FROM mant.Cliente WHERE idCliente = @idCliente AND estado = 1)
+        THROW 50031, N'El cliente no existe o está deshabilitado.', 1;
+    IF DATEDIFF(MINUTE, @fechaHoraInicio, @fechaHoraFin) < 60
+        THROW 50032, N'La reserva debe durar como mínimo 1 hora.', 1;
+    IF @fechaHoraFin <= SYSDATETIME()
+        THROW 50033, N'El horario seleccionado ya pasó.', 1;
+    IF EXISTS (SELECT 1 FROM @mesas m LEFT JOIN mant.Mesa t ON t.idMesa = m.idMesa AND t.estado = 1 WHERE t.idMesa IS NULL)
+        THROW 50034, N'Alguna de las mesas no existe o está deshabilitada.', 1;
+    IF (SELECT SUM(t.capacidad) FROM @mesas m INNER JOIN mant.Mesa t ON t.idMesa = m.idMesa) < @numeroComensales
+        THROW 50035, N'La capacidad de las mesas seleccionadas no alcanza para los comensales.', 1;
+
+    BEGIN TRANSACTION;
+
+        IF EXISTS (
+            SELECT 1
+            FROM core.ReservaMesa rm WITH (UPDLOCK, HOLDLOCK)
+            INNER JOIN core.Reserva r ON r.idReserva = rm.idReserva
+            INNER JOIN @mesas m       ON m.idMesa = rm.idMesa
+            WHERE r.estado IN ('Registrada','Atendida')
+              AND r.fechaHoraInicio < @fechaHoraFin
+              AND r.fechaHoraFin    > @fechaHoraInicio)
+            THROW 50036, N'Alguna de las mesas ya está reservada dentro de ese horario.', 1;
+
+        INSERT INTO core.Reserva (codigoVale, idCliente, numeroComensales, fechaHoraInicio, fechaHoraFin)
+        VALUES (LEFT(CONVERT(VARCHAR(36), NEWID()), 20), @idCliente, @numeroComensales, @fechaHoraInicio, @fechaHoraFin);
+
+        DECLARE @id INT = CAST(SCOPE_IDENTITY() AS INT);
+        DECLARE @codigo VARCHAR(20) = 'RES-' + RIGHT('000000' + CAST(@id AS VARCHAR(10)), 6);
+
+        UPDATE core.Reserva SET codigoVale = @codigo WHERE idReserva = @id;
+
+        INSERT INTO core.ReservaMesa (idReserva, idMesa, esPrincipal)
+        SELECT @id, idMesa, CASE WHEN idMesa = (SELECT MIN(idMesa) FROM @mesas) THEN 1 ELSE 0 END
+        FROM @mesas;
+
+    COMMIT TRANSACTION;
+
+    SELECT @id AS idReserva, @codigo AS codigoVale;
+END;
+GO
+
+-- Marcar llegada del cliente
+CREATE OR ALTER PROCEDURE core.usp_Reserva_MarcarLlegada
+    @idReserva INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF NOT EXISTS (SELECT 1 FROM core.Reserva WHERE idReserva = @idReserva AND estado = 'Registrada')
+        THROW 50040, N'La reserva no existe o ya no está en estado Registrada.', 1;
+    UPDATE core.Reserva SET estado = 'Atendida' WHERE idReserva = @idReserva;
+END;
+GO
+
+-- Anular reserva (tras 15 minutos de retraso)
+CREATE OR ALTER PROCEDURE core.usp_Reserva_Anular
+    @idReserva INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF NOT EXISTS (SELECT 1 FROM core.Reserva WHERE idReserva = @idReserva AND estado = 'Registrada')
+        THROW 50041, N'La reserva no existe o ya no está en estado Registrada.', 1;
+    IF SYSDATETIME() < DATEADD(MINUTE, 15, (SELECT fechaHoraInicio FROM core.Reserva WHERE idReserva = @idReserva))
+        THROW 50042, N'Solo puede anularse después de 15 minutos de la hora de inicio.', 1;
+    UPDATE core.Reserva SET estado = 'Anulada' WHERE idReserva = @idReserva;
+END;
+GO
+
+USE LaESTAMPIDA;
+GO
+
+/* =====================================================================
+   SALIDA DE INSUMOS (Almacén) y NOTA DE INSUMOS (Cocina)
+
+   Reparto de responsabilidades:
+   - SALIDA : descuenta stockAlmacen y deja su registro. NO crea la nota,
+              NO suma a cocina y NO cambia el estado del pedido.
+   - NOTA   : confirma lo recibido, suma stockCocina y cambia el estado del
+              pedido (Atendido, o ConDesabastecimiento si falta algo).
+   ===================================================================== */
+
+/* ------------------------- SALIDA ------------------------- */
+
+CREATE OR ALTER PROCEDURE core.usp_SalidaInsumos_Registrar
+    @idPedidoInsumos INT,
+    @idUsuario       INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF NOT EXISTS (SELECT 1 FROM mant.Usuario WHERE idUsuario = @idUsuario AND estado = 1)
+        THROW 50060, N'El usuario no existe o está deshabilitado.', 1;
+    IF NOT EXISTS (SELECT 1 FROM core.PedidoInsumos WHERE idPedidoInsumos = @idPedidoInsumos AND estado = 'Pendiente')
+        THROW 50061, N'El pedido no existe o ya no está pendiente.', 1;
+    IF EXISTS (SELECT 1 FROM core.SalidaInsumos WHERE idPedidoInsumos = @idPedidoInsumos)
+        THROW 50062, N'Ya se registró la salida de este pedido.', 1;
+
+    INSERT INTO core.SalidaInsumos (idPedidoInsumos, idUsuario)
+    VALUES (@idPedidoInsumos, @idUsuario);
+
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS idSalidaInsumos;
+END;
+GO
+
+-- Una línea de la salida. Descuenta el stock de almacén de forma atómica.
+CREATE OR ALTER PROCEDURE core.usp_DetalleSalida_Registrar
+    @idSalidaInsumos   INT,
+    @idInsumo          INT,
+    @cantidadEntregada DECIMAL(12,3)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @idPedido INT, @solicitada DECIMAL(12,3), @nombre NVARCHAR(100), @msg NVARCHAR(250);
+
+    SELECT @idPedido = idPedidoInsumos FROM core.SalidaInsumos WHERE idSalidaInsumos = @idSalidaInsumos;
+    IF @idPedido IS NULL
+        THROW 50063, N'La salida de insumos no existe.', 1;
+
+    IF @cantidadEntregada <= 0
+        THROW 50064, N'La cantidad entregada debe ser mayor a cero.', 1;
+
+    -- El insumo debe pertenecer al pedido y no se puede entregar más de lo solicitado
+    SELECT @solicitada = d.cantidadSolicitada, @nombre = i.nombre
+    FROM core.DetallePedidoInsumos d
+    INNER JOIN mant.Insumo i ON i.idInsumo = d.idInsumo
+    WHERE d.idPedidoInsumos = @idPedido AND d.idInsumo = @idInsumo;
+
+    IF @solicitada IS NULL
+        THROW 50065, N'El insumo no pertenece al pedido.', 1;
+    IF @cantidadEntregada > @solicitada
+    BEGIN
+        SET @msg = N'No se puede entregar más de lo solicitado de "' + @nombre
+                 + N'" (solicitado: ' + CONVERT(NVARCHAR(30), @solicitada) + N').';
+        THROW 50066, @msg, 1;
+    END;
+    IF EXISTS (SELECT 1 FROM core.DetalleSalida WHERE idSalidaInsumos = @idSalidaInsumos AND idInsumo = @idInsumo)
+        THROW 50067, N'Ese insumo ya fue agregado a la salida.', 1;
+
+    -- Descuento atómico: solo se aplica si hay stock suficiente
+    UPDATE mant.Insumo
+    SET stockAlmacen = stockAlmacen - @cantidadEntregada
+    WHERE idInsumo = @idInsumo AND stockAlmacen >= @cantidadEntregada;
+
+    IF @@ROWCOUNT = 0
+    BEGIN
+        DECLARE @disponible DECIMAL(12,3) = (SELECT stockAlmacen FROM mant.Insumo WHERE idInsumo = @idInsumo);
+        SET @msg = N'Stock insuficiente en almacén para "' + @nombre + N'" (disponible: '
+                 + CONVERT(NVARCHAR(30), @disponible) + N', a entregar: '
+                 + CONVERT(NVARCHAR(30), @cantidadEntregada) + N').';
+        THROW 50068, @msg, 1;
+    END;
+
+    INSERT INTO core.DetalleSalida (idSalidaInsumos, idInsumo, cantidadEntregada)
+    VALUES (@idSalidaInsumos, @idInsumo, @cantidadEntregada);
+END;
+GO
+
+-- Almacén no puede atender el pedido (solo si todavía no hubo salida)
+CREATE OR ALTER PROCEDURE core.usp_PedidoInsumos_MarcarDesabastecimiento
+    @idPedidoInsumos INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF NOT EXISTS (SELECT 1 FROM core.PedidoInsumos WHERE idPedidoInsumos = @idPedidoInsumos AND estado = 'Pendiente')
+        THROW 50069, N'El pedido no existe o ya no está pendiente.', 1;
+    IF EXISTS (SELECT 1 FROM core.SalidaInsumos WHERE idPedidoInsumos = @idPedidoInsumos)
+        THROW 50070, N'No puede marcarse con desabastecimiento: el pedido ya tiene una salida registrada.', 1;
+
+    UPDATE core.PedidoInsumos SET estado = 'ConDesabastecimiento' WHERE idPedidoInsumos = @idPedidoInsumos;
+END;
+GO
+
+/* ------------------------- NOTA ------------------------- */
+
+CREATE OR ALTER PROCEDURE core.usp_NotaInsumos_Registrar
+    @idPedidoInsumos INT,
+    @idUsuario       INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF NOT EXISTS (SELECT 1 FROM mant.Usuario WHERE idUsuario = @idUsuario AND estado = 1)
+        THROW 50071, N'El usuario no existe o está deshabilitado.', 1;
+    IF NOT EXISTS (SELECT 1 FROM core.PedidoInsumos WHERE idPedidoInsumos = @idPedidoInsumos)
+        THROW 50072, N'El pedido de insumos no existe.', 1;
+    IF NOT EXISTS (SELECT 1 FROM core.PedidoInsumos WHERE idPedidoInsumos = @idPedidoInsumos AND estado = 'Pendiente')
+        THROW 50073, N'El pedido ya fue atendido o anulado.', 1;
+    IF NOT EXISTS (SELECT 1 FROM core.SalidaInsumos WHERE idPedidoInsumos = @idPedidoInsumos)
+        THROW 50074, N'Almacén aún no registra la salida de este pedido.', 1;
+    IF EXISTS (SELECT 1 FROM core.NotaInsumos WHERE idPedidoInsumos = @idPedidoInsumos)
+        THROW 50075, N'Este pedido ya tiene una nota de insumos.', 1;
+
+    INSERT INTO core.NotaInsumos (idPedidoInsumos, idUsuario)
+    VALUES (@idPedidoInsumos, @idUsuario);
+
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS idNotaInsumos;
+END;
+GO
+
+-- Una línea de la nota. Suma lo recibido al stock de cocina.
+CREATE OR ALTER PROCEDURE core.usp_DetalleNotaInsumos_Registrar
+    @idNotaInsumos   INT,
+    @idInsumo        INT,
+    @cantidadRecibida DECIMAL(12,3)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @idPedido INT, @solicitada DECIMAL(12,3), @entregada DECIMAL(12,3),
+            @nombre NVARCHAR(100), @msg NVARCHAR(250);
+
+    SELECT @idPedido = idPedidoInsumos FROM core.NotaInsumos WHERE idNotaInsumos = @idNotaInsumos AND estado = 'Registrada';
+    IF @idPedido IS NULL
+        THROW 50076, N'La nota de insumos no existe o está anulada.', 1;
+
+    IF @cantidadRecibida < 0
+        THROW 50077, N'La cantidad recibida no puede ser negativa.', 1;
+
+    SELECT @solicitada = d.cantidadSolicitada, @nombre = i.nombre
+    FROM core.DetallePedidoInsumos d
+    INNER JOIN mant.Insumo i ON i.idInsumo = d.idInsumo
+    WHERE d.idPedidoInsumos = @idPedido AND d.idInsumo = @idInsumo;
+
+    IF @solicitada IS NULL
+        THROW 50078, N'El insumo no pertenece al pedido.', 1;
+    IF EXISTS (SELECT 1 FROM core.DetalleNotaInsumos WHERE idNotaInsumos = @idNotaInsumos AND idInsumo = @idInsumo)
+        THROW 50079, N'Ese insumo ya fue agregado a la nota.', 1;
+
+    -- No se puede recibir más de lo que almacén entregó (si no entregó ese insumo, 0)
+    SELECT @entregada = ISNULL(SUM(ds.cantidadEntregada), 0)
+    FROM core.SalidaInsumos s
+    INNER JOIN core.DetalleSalida ds ON ds.idSalidaInsumos = s.idSalidaInsumos
+    WHERE s.idPedidoInsumos = @idPedido AND ds.idInsumo = @idInsumo;
+
+    IF @cantidadRecibida > @entregada
+    BEGIN
+        SET @msg = N'No puede recibir más de lo que almacén entregó de "' + @nombre
+                 + N'" (entregado: ' + CONVERT(NVARCHAR(30), @entregada) + N').';
+        THROW 50080, @msg, 1;
+    END;
+
+    INSERT INTO core.DetalleNotaInsumos (idNotaInsumos, idInsumo, cantidadRecibida)
+    VALUES (@idNotaInsumos, @idInsumo, @cantidadRecibida);
+
+    IF @cantidadRecibida > 0
+        UPDATE mant.Insumo SET stockCocina = stockCocina + @cantidadRecibida WHERE idInsumo = @idInsumo;
+END;
+GO
+
+/* =====================================================================
+   INSUMOS - SCRIPT ÚNICO DE PROCEDIMIENTOS
+   Ejecutar completo, una sola vez (usa CREATE OR ALTER, se puede repetir).
+   Reemplaza a PedidoInsumos_Procedimientos.sql y a Salida_Nota_Procedimientos.sql
+   ===================================================================== */
+USE LaESTAMPIDA;
+GO
+
+/* =====================================================================
+   PROCEDIMIENTOS DE PEDIDO DE INSUMOS
+   Son los que llama datPedidoInsumos y que no estaban en la base.
+   ===================================================================== */
+
+-- Listado de pedidos (opcionalmente solo de un estado, ej. 'Pendiente')
+CREATE OR ALTER PROCEDURE core.usp_PedidoInsumos_Listar
+    @estado VARCHAR(25) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT p.idPedidoInsumos, p.fecha, p.idUsuario, u.usuario, p.idOrdenCompra, p.estado
+    FROM core.PedidoInsumos p
+    INNER JOIN mant.Usuario u ON u.idUsuario = p.idUsuario
+    WHERE @estado IS NULL OR p.estado = @estado
+    ORDER BY p.fecha DESC, p.idPedidoInsumos DESC;
+END;
+GO
+
+-- Cabecera del pedido. Devuelve el id generado (el C# usa ExecuteScalar).
+-- @fecha es opcional: si no se envía, usa la fecha y hora actual.
+CREATE OR ALTER PROCEDURE core.usp_PedidoInsumos_Registrar
+    @idUsuario     INT,
+    @idOrdenCompra INT = NULL,
+    @fecha         DATETIME2(0) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF NOT EXISTS (SELECT 1 FROM mant.Usuario WHERE idUsuario = @idUsuario AND estado = 1)
+        THROW 50050, N'El usuario no existe o está deshabilitado.', 1;
+
+    INSERT INTO core.PedidoInsumos (fecha, idUsuario, idOrdenCompra)
+    VALUES (ISNULL(@fecha, SYSDATETIME()), @idUsuario, @idOrdenCompra);
+
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS idPedidoInsumos;
+END;
+GO
+
+-- Una línea del pedido (se llama una vez por cada fila de la grilla de detalle)
+CREATE OR ALTER PROCEDURE core.usp_DetallePedidoInsumos_Registrar
+    @idPedidoInsumos    INT,
+    @idInsumo           INT,
+    @cantidadSolicitada DECIMAL(12,3)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF @cantidadSolicitada <= 0
+        THROW 50051, N'La cantidad solicitada debe ser mayor a cero.', 1;
+    IF NOT EXISTS (SELECT 1 FROM core.PedidoInsumos WHERE idPedidoInsumos = @idPedidoInsumos AND estado = 'Pendiente')
+        THROW 50052, N'El pedido no existe o ya no está pendiente.', 1;
+    IF NOT EXISTS (SELECT 1 FROM mant.Insumo WHERE idInsumo = @idInsumo AND estado = 1)
+        THROW 50053, N'El insumo no existe o está deshabilitado.', 1;
+    IF EXISTS (SELECT 1 FROM core.DetallePedidoInsumos WHERE idPedidoInsumos = @idPedidoInsumos AND idInsumo = @idInsumo)
+        THROW 50054, N'Ese insumo ya fue agregado al pedido.', 1;
+
+    INSERT INTO core.DetallePedidoInsumos (idPedidoInsumos, idInsumo, cantidadSolicitada)
+    VALUES (@idPedidoInsumos, @idInsumo, @cantidadSolicitada);
+END;
+GO
+
+USE LaESTAMPIDA;
+GO
+
+/* =====================================================================
+   SALIDA DE INSUMOS (Almacén) y NOTA DE INSUMOS (Cocina)
+
+   Reparto de responsabilidades:
+   - SALIDA : descuenta stockAlmacen y deja su registro. NO crea la nota,
+              NO suma a cocina y NO cambia el estado del pedido.
+   - NOTA   : confirma lo recibido, suma stockCocina y cambia el estado del
+              pedido (Atendido, o ConDesabastecimiento si falta algo).
+   ===================================================================== */
+
+/* ------------------------- SALIDA ------------------------- */
+
+CREATE OR ALTER PROCEDURE core.usp_SalidaInsumos_Registrar
+    @idPedidoInsumos INT,
+    @idUsuario       INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF NOT EXISTS (SELECT 1 FROM mant.Usuario WHERE idUsuario = @idUsuario AND estado = 1)
+        THROW 50060, N'El usuario no existe o está deshabilitado.', 1;
+    IF NOT EXISTS (SELECT 1 FROM core.PedidoInsumos WHERE idPedidoInsumos = @idPedidoInsumos AND estado = 'Pendiente')
+        THROW 50061, N'El pedido no existe o ya no está pendiente.', 1;
+    IF EXISTS (SELECT 1 FROM core.SalidaInsumos WHERE idPedidoInsumos = @idPedidoInsumos)
+        THROW 50062, N'Ya se registró la salida de este pedido.', 1;
+
+    INSERT INTO core.SalidaInsumos (idPedidoInsumos, idUsuario)
+    VALUES (@idPedidoInsumos, @idUsuario);
+
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS idSalidaInsumos;
+END;
+GO
+
+-- Una línea de la salida. Descuenta el stock de almacén de forma atómica.
+CREATE OR ALTER PROCEDURE core.usp_DetalleSalida_Registrar
+    @idSalidaInsumos   INT,
+    @idInsumo          INT,
+    @cantidadEntregada DECIMAL(12,3)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @idPedido INT, @solicitada DECIMAL(12,3), @nombre NVARCHAR(100), @msg NVARCHAR(250);
+
+    SELECT @idPedido = idPedidoInsumos FROM core.SalidaInsumos WHERE idSalidaInsumos = @idSalidaInsumos;
+    IF @idPedido IS NULL
+        THROW 50063, N'La salida de insumos no existe.', 1;
+
+    IF @cantidadEntregada <= 0
+        THROW 50064, N'La cantidad entregada debe ser mayor a cero.', 1;
+
+    -- El insumo debe pertenecer al pedido y no se puede entregar más de lo solicitado
+    SELECT @solicitada = d.cantidadSolicitada, @nombre = i.nombre
+    FROM core.DetallePedidoInsumos d
+    INNER JOIN mant.Insumo i ON i.idInsumo = d.idInsumo
+    WHERE d.idPedidoInsumos = @idPedido AND d.idInsumo = @idInsumo;
+
+    IF @solicitada IS NULL
+        THROW 50065, N'El insumo no pertenece al pedido.', 1;
+    IF @cantidadEntregada > @solicitada
+    BEGIN
+        SET @msg = N'No se puede entregar más de lo solicitado de "' + @nombre
+                 + N'" (solicitado: ' + CONVERT(NVARCHAR(30), @solicitada) + N').';
+        THROW 50066, @msg, 1;
+    END;
+    IF EXISTS (SELECT 1 FROM core.DetalleSalida WHERE idSalidaInsumos = @idSalidaInsumos AND idInsumo = @idInsumo)
+        THROW 50067, N'Ese insumo ya fue agregado a la salida.', 1;
+
+    -- Descuento atómico: solo se aplica si hay stock suficiente
+    UPDATE mant.Insumo
+    SET stockAlmacen = stockAlmacen - @cantidadEntregada
+    WHERE idInsumo = @idInsumo AND stockAlmacen >= @cantidadEntregada;
+
+    IF @@ROWCOUNT = 0
+    BEGIN
+        DECLARE @disponible DECIMAL(12,3) = (SELECT stockAlmacen FROM mant.Insumo WHERE idInsumo = @idInsumo);
+        SET @msg = N'Stock insuficiente en almacén para "' + @nombre + N'" (disponible: '
+                 + CONVERT(NVARCHAR(30), @disponible) + N', a entregar: '
+                 + CONVERT(NVARCHAR(30), @cantidadEntregada) + N').';
+        THROW 50068, @msg, 1;
+    END;
+
+    INSERT INTO core.DetalleSalida (idSalidaInsumos, idInsumo, cantidadEntregada)
+    VALUES (@idSalidaInsumos, @idInsumo, @cantidadEntregada);
+END;
+GO
+
+-- Almacén no puede atender el pedido (solo si todavía no hubo salida)
+CREATE OR ALTER PROCEDURE core.usp_PedidoInsumos_MarcarDesabastecimiento
+    @idPedidoInsumos INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF NOT EXISTS (SELECT 1 FROM core.PedidoInsumos WHERE idPedidoInsumos = @idPedidoInsumos AND estado = 'Pendiente')
+        THROW 50069, N'El pedido no existe o ya no está pendiente.', 1;
+    IF EXISTS (SELECT 1 FROM core.SalidaInsumos WHERE idPedidoInsumos = @idPedidoInsumos)
+        THROW 50070, N'No puede marcarse con desabastecimiento: el pedido ya tiene una salida registrada.', 1;
+
+    UPDATE core.PedidoInsumos SET estado = 'ConDesabastecimiento' WHERE idPedidoInsumos = @idPedidoInsumos;
+END;
+GO
+
+/* ------------------------- NOTA ------------------------- */
+
+CREATE OR ALTER PROCEDURE core.usp_NotaInsumos_Registrar
+    @idPedidoInsumos INT,
+    @idUsuario       INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF NOT EXISTS (SELECT 1 FROM mant.Usuario WHERE idUsuario = @idUsuario AND estado = 1)
+        THROW 50071, N'El usuario no existe o está deshabilitado.', 1;
+    IF NOT EXISTS (SELECT 1 FROM core.PedidoInsumos WHERE idPedidoInsumos = @idPedidoInsumos)
+        THROW 50072, N'El pedido de insumos no existe.', 1;
+    IF NOT EXISTS (SELECT 1 FROM core.PedidoInsumos WHERE idPedidoInsumos = @idPedidoInsumos AND estado = 'Pendiente')
+        THROW 50073, N'El pedido ya fue atendido o anulado.', 1;
+    IF NOT EXISTS (SELECT 1 FROM core.SalidaInsumos WHERE idPedidoInsumos = @idPedidoInsumos)
+        THROW 50074, N'Almacén aún no registra la salida de este pedido.', 1;
+    IF EXISTS (SELECT 1 FROM core.NotaInsumos WHERE idPedidoInsumos = @idPedidoInsumos)
+        THROW 50075, N'Este pedido ya tiene una nota de insumos.', 1;
+
+    INSERT INTO core.NotaInsumos (idPedidoInsumos, idUsuario)
+    VALUES (@idPedidoInsumos, @idUsuario);
+
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS idNotaInsumos;
+END;
+GO
+
+-- Una línea de la nota. Suma lo recibido al stock de cocina.
+CREATE OR ALTER PROCEDURE core.usp_DetalleNotaInsumos_Registrar
+    @idNotaInsumos   INT,
+    @idInsumo        INT,
+    @cantidadRecibida DECIMAL(12,3)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @idPedido INT, @solicitada DECIMAL(12,3), @entregada DECIMAL(12,3),
+            @nombre NVARCHAR(100), @msg NVARCHAR(250);
+
+    SELECT @idPedido = idPedidoInsumos FROM core.NotaInsumos WHERE idNotaInsumos = @idNotaInsumos AND estado = 'Registrada';
+    IF @idPedido IS NULL
+        THROW 50076, N'La nota de insumos no existe o está anulada.', 1;
+
+    IF @cantidadRecibida < 0
+        THROW 50077, N'La cantidad recibida no puede ser negativa.', 1;
+
+    SELECT @solicitada = d.cantidadSolicitada, @nombre = i.nombre
+    FROM core.DetallePedidoInsumos d
+    INNER JOIN mant.Insumo i ON i.idInsumo = d.idInsumo
+    WHERE d.idPedidoInsumos = @idPedido AND d.idInsumo = @idInsumo;
+
+    IF @solicitada IS NULL
+        THROW 50078, N'El insumo no pertenece al pedido.', 1;
+    IF EXISTS (SELECT 1 FROM core.DetalleNotaInsumos WHERE idNotaInsumos = @idNotaInsumos AND idInsumo = @idInsumo)
+        THROW 50079, N'Ese insumo ya fue agregado a la nota.', 1;
+
+    -- No se puede recibir más de lo que almacén entregó (si no entregó ese insumo, 0)
+    SELECT @entregada = ISNULL(SUM(ds.cantidadEntregada), 0)
+    FROM core.SalidaInsumos s
+    INNER JOIN core.DetalleSalida ds ON ds.idSalidaInsumos = s.idSalidaInsumos
+    WHERE s.idPedidoInsumos = @idPedido AND ds.idInsumo = @idInsumo;
+
+    IF @cantidadRecibida > @entregada
+    BEGIN
+        SET @msg = N'No puede recibir más de lo que almacén entregó de "' + @nombre
+                 + N'" (entregado: ' + CONVERT(NVARCHAR(30), @entregada) + N').';
+        THROW 50080, @msg, 1;
+    END;
+
+    INSERT INTO core.DetalleNotaInsumos (idNotaInsumos, idInsumo, cantidadRecibida)
+    VALUES (@idNotaInsumos, @idInsumo, @cantidadRecibida);
+
+    IF @cantidadRecibida > 0
+        UPDATE mant.Insumo SET stockCocina = stockCocina + @cantidadRecibida WHERE idInsumo = @idInsumo;
+END;
+GO
+
+-- Cierra la nota: el pedido pasa a Atendido, o a ConDesabastecimiento si algo
+-- llegó incompleto (lo no incluido en la nota cuenta como 0 recibido).
+CREATE OR ALTER PROCEDURE core.usp_NotaInsumos_Finalizar
+    @idNotaInsumos INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @idPedido INT = (SELECT idPedidoInsumos FROM core.NotaInsumos
+                             WHERE idNotaInsumos = @idNotaInsumos AND estado = 'Registrada');
+    IF @idPedido IS NULL
+        THROW 50081, N'La nota de insumos no existe o está anulada.', 1;
+    IF NOT EXISTS (SELECT 1 FROM core.DetalleNotaInsumos WHERE idNotaInsumos = @idNotaInsumos)
+        THROW 50082, N'La nota no tiene insumos registrados.', 1;
+
+    DECLARE @estado VARCHAR(25) =
+        CASE WHEN EXISTS (
+                SELECT 1
+                FROM core.DetallePedidoInsumos d
+                LEFT JOIN core.DetalleNotaInsumos n
+                       ON n.idNotaInsumos = @idNotaInsumos AND n.idInsumo = d.idInsumo
+                WHERE d.idPedidoInsumos = @idPedido
+                  AND ISNULL(n.cantidadRecibida, 0) < d.cantidadSolicitada)
+             THEN 'ConDesabastecimiento'
+             ELSE 'Atendido'
+        END;
+
+    UPDATE core.PedidoInsumos SET estado = @estado
+    WHERE idPedidoInsumos = @idPedido AND estado = 'Pendiente';
+END;
+GO
+
+/* ---------- Pedidos que almacén todavía puede atender ---------- */
+-- Pendientes y sin salida registrada (para la pantalla de Salida de Insumos)
+CREATE OR ALTER PROCEDURE core.usp_PedidoInsumos_ListarPendientesSalida
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT p.idPedidoInsumos, p.fecha, p.idUsuario, u.usuario, p.idOrdenCompra, p.estado
+    FROM core.PedidoInsumos p
+    INNER JOIN mant.Usuario u ON u.idUsuario = p.idUsuario
+    WHERE p.estado = 'Pendiente'
+      AND NOT EXISTS (SELECT 1 FROM core.SalidaInsumos s WHERE s.idPedidoInsumos = p.idPedidoInsumos)
+    ORDER BY p.fecha, p.idPedidoInsumos;
 END;
 GO

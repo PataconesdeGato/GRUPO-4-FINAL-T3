@@ -256,6 +256,7 @@
             this.Controls.Add(this.btnAgregarInsumos);
             this.Name = "Insumos1";
             this.Text = "Mantenedor de Insumos";
+            this.Shown += new System.EventHandler(this.Insumos_Shown);
             this.btnAgregarInsumos.ResumeLayout(false);
             this.btnAgregarInsumos.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvInsumos)).EndInit();

@@ -31,5 +31,11 @@ namespace CAPA_LOGICA_
         {
             datCliente.Instancia.DeshabilitarCliente(cli);
         }
+
+        public entCliente BuscarClientePorDocumento(string documento)
+        {
+            if (string.IsNullOrWhiteSpace(documento)) return null;
+            return datCliente.Instancia.BuscarClientePorDocumento(documento.Trim());
+        }
     }
 }

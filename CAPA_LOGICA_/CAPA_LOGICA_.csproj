@@ -50,6 +50,16 @@
     <Compile Include="logRecetas.cs" />
     <Compile Include="Log_Categoria_Productos.cs" />
     <Compile Include="Log_Categoria_Insumos.cs" />
+    <Compile Include="log_Preparacion.cs" />
+    <Compile Include="log_PrePreparacion.cs" />
+    <Compile Include="logReserva.cs" />
+    <Compile Include="logPedido.cs" />
+    <Compile Include="logOrdenCompra.cs" />
+    <Compile Include="logIngresoInsumos.cs" />
+    <Compile Include="logPedidoInsumos.cs" />
+    <Compile Include="logSalidaInsumos.cs" />
+    <Compile Include="logInventarioFisico.cs" />
+    <Compile Include="logAjusteInventario.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

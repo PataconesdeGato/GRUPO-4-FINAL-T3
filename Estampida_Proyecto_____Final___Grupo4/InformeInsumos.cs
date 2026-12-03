@@ -18,12 +18,16 @@ namespace Estampida_Proyecto_____Final___Grupo4
         }
         private void btnPedidoInsumos_Click(object sender, EventArgs e)
         {
-            new PedidoInsumos().ShowDialog(this);
+            var frm = new PedidoInsumos();
+            UITheme.AplicarTema(frm);
+            frm.ShowDialog(this);
         }
 
         private void btnNotaInsumos_Click(object sender, EventArgs e)
         {
-            new NotaInsumos().ShowDialog(this);
+            var frm = new NotaInsumos();
+            UITheme.AplicarTema(frm);
+            frm.ShowDialog(this);
         }
 
         private void InformeInsumos_FormClosing(object sender, FormClosingEventArgs e)

@@ -19,15 +19,15 @@ namespace Estampida_Proyecto_____Final___Grupo4
 
         private void btnCorePedido_Click(object sender, EventArgs e)
         {
-            // Abre el formulario del Core de Pedido
-            frmSolicitudInsumos frm = new frmSolicitudInsumos();
+            FrmSolicitudInsumos frm = new FrmSolicitudInsumos();
+            UITheme.AplicarTema(frm);
             frm.ShowDialog();
         }
 
         private void btnCoreSalida_Click(object sender, EventArgs e)
         {
-            // Abre el formulario del Core de Salida
             frmSalidaInsumos frm = new frmSalidaInsumos();
+            UITheme.AplicarTema(frm);
             frm.ShowDialog();
         }
 

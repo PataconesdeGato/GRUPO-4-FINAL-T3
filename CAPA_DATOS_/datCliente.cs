@@ -106,5 +106,31 @@ namespace CAPA_DATOS_
             finally { if (cmd != null) cmd.Connection.Close(); }
             return delete;
         }
+
+        public entCliente BuscarClientePorDocumento(string documento)
+        {
+            using (SqlConnection cn = Conexion.Instancia.Conectar())
+            using (SqlCommand cmd = new SqlCommand("mant.usp_Cliente_BuscarPorDocumento", cn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@documentoIdentidad", documento);
+                cn.Open();
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    if (dr.Read())
+                    {
+                        return new entCliente
+                        {
+                            idCliente = Convert.ToInt32(dr["idCliente"]),
+                            dni = dr["documentoIdentidad"].ToString(),
+                            nombres = dr["nombres"].ToString(),
+                            telefono = dr["telefono"] == DBNull.Value ? "" : dr["telefono"].ToString(),
+                            estado = Convert.ToBoolean(dr["estado"])
+                        };
+                    }
+                }
+            }
+            return null;
+        }
     }
 }

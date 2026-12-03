@@ -1,6 +1,6 @@
 ﻿namespace Estampida_Proyecto_____Final___Grupo4
 {
-    partial class frmSolicitudInsumos
+    partial class FrmSolicitudInsumos
     {
         private System.ComponentModel.IContainer components = null;
 
@@ -71,7 +71,7 @@
             this.lblTitulo.AutoSize = true;
             this.lblTitulo.Name = "lblTitulo";
             this.lblTitulo.TabIndex = 0;
-            this.lblTitulo.Text = "Registrar pedido de insumos";
+            this.lblTitulo.Text = "Registrar solicitud de insumos";
             this.lblTitulo.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             // 
             // tabPrincipal
@@ -87,7 +87,7 @@
             this.tabNuevo.Location = new System.Drawing.Point(4, 24);
             this.tabNuevo.Name = "tabNuevo";
             this.tabNuevo.TabIndex = 2;
-            this.tabNuevo.Text = "Nuevo pedido";
+            this.tabNuevo.Text = "Nueva solicitud";
             this.tabNuevo.Padding = new System.Windows.Forms.Padding(3);
             this.tabNuevo.UseVisualStyleBackColor = true;
             // 
@@ -96,7 +96,7 @@
             this.tabAnular.Location = new System.Drawing.Point(4, 24);
             this.tabAnular.Name = "tabAnular";
             this.tabAnular.TabIndex = 3;
-            this.tabAnular.Text = "Anular pedido";
+            this.tabAnular.Text = "Anular solicitud";
             this.tabAnular.Padding = new System.Windows.Forms.Padding(3);
             this.tabAnular.UseVisualStyleBackColor = true;
             // 
@@ -106,7 +106,7 @@
             this.grpDatos.Name = "grpDatos";
             this.grpDatos.Size = new System.Drawing.Size(950, 70);
             this.grpDatos.TabIndex = 4;
-            this.grpDatos.Text = "Datos del pedido";
+            this.grpDatos.Text = "Datos de la solicitud";
             // 
             // lblFecha
             // 
@@ -231,7 +231,7 @@
             this.grpDetalle.Name = "grpDetalle";
             this.grpDetalle.Size = new System.Drawing.Size(950, 290);
             this.grpDetalle.TabIndex = 19;
-            this.grpDetalle.Text = "Detalle del pedido";
+            this.grpDetalle.Text = "Detalle de la solicitud";
             // 
             // dgvDetalle
             // 
@@ -293,7 +293,7 @@
             this.btnConfirmar.Name = "btnConfirmar";
             this.btnConfirmar.Size = new System.Drawing.Size(120, 34);
             this.btnConfirmar.TabIndex = 25;
-            this.btnConfirmar.Text = "Confirmar pedido";
+            this.btnConfirmar.Text = "Confirmar solicitud";
             this.btnConfirmar.BackColor = System.Drawing.Color.FromArgb(155, 44, 31);
             this.btnConfirmar.ForeColor = System.Drawing.Color.White;
             this.btnConfirmar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -331,7 +331,7 @@
             this.btnAnular.Name = "btnAnular";
             this.btnAnular.Size = new System.Drawing.Size(130, 34);
             this.btnAnular.TabIndex = 28;
-            this.btnAnular.Text = "Anular pedido";
+            this.btnAnular.Text = "Anular solicitud";
             this.btnAnular.BackColor = System.Drawing.Color.FromArgb(155, 44, 31);
             this.btnAnular.ForeColor = System.Drawing.Color.White;
             this.btnAnular.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -368,7 +368,7 @@
             // 
             // colAnNro
             // 
-            this.colAnNro.HeaderText = "N° pedido";
+            this.colAnNro.HeaderText = "N° solicitud";
             this.colAnNro.Name = "colAnNro";
             this.colAnNro.ReadOnly = true;
             // 
@@ -402,7 +402,7 @@
             this.MaximizeBox = false;
             this.Name = "FrmSolicitudInsumos";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Registrar pedido de insumos";
+            this.Text = "Registrar solicitud de insumos";
             this.tabPrincipal.Controls.Add(this.tabNuevo);
             this.tabPrincipal.Controls.Add(this.tabAnular);
             this.tabNuevo.Controls.Add(this.grpDatos);

@@ -29,10 +29,10 @@ namespace CAPA_DATOS_
                 {
                     entCliente cli = new entCliente();
                     cli.idCliente = Convert.ToInt32(dr["idCliente"]);
-                    cli.dni = dr["dni"].ToString();
+                    cli.dni = dr["documentoIdentidad"].ToString();
                     cli.nombres = dr["nombres"].ToString();
-                    cli.telefono = dr["telefono"].ToString();
-                    cli.correo = dr["correo"].ToString();
+                    cli.telefono = dr["telefono"] == DBNull.Value ? "" : dr["telefono"].ToString();
+                    cli.correo = "";
                     cli.estado = Convert.ToBoolean(dr["estado"]);
                     lista.Add(cli);
                 }
@@ -51,10 +51,9 @@ namespace CAPA_DATOS_
                 SqlConnection cn = Conexion.Instancia.Conectar();
                 cmd = new SqlCommand("mant.usp_Cliente_Insertar", cn);
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@dni", cli.dni);
+                cmd.Parameters.AddWithValue("@documentoIdentidad", cli.dni);
                 cmd.Parameters.AddWithValue("@nombres", cli.nombres);
-                cmd.Parameters.AddWithValue("@telefono", cli.telefono);
-                cmd.Parameters.AddWithValue("@correo", cli.correo);
+                cmd.Parameters.AddWithValue("@telefono", string.IsNullOrWhiteSpace(cli.telefono) ? (object)DBNull.Value : cli.telefono);
                 cn.Open();
                 int i = cmd.ExecuteNonQuery();
                 if (i > 0) inserta = true;
@@ -74,10 +73,9 @@ namespace CAPA_DATOS_
                 cmd = new SqlCommand("mant.usp_Cliente_Editar", cn);
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@idCliente", cli.idCliente);
-                cmd.Parameters.AddWithValue("@dni", cli.dni);
+                cmd.Parameters.AddWithValue("@documentoIdentidad", cli.dni);
                 cmd.Parameters.AddWithValue("@nombres", cli.nombres);
-                cmd.Parameters.AddWithValue("@telefono", cli.telefono);
-                cmd.Parameters.AddWithValue("@correo", cli.correo);
+                cmd.Parameters.AddWithValue("@telefono", string.IsNullOrWhiteSpace(cli.telefono) ? (object)DBNull.Value : cli.telefono);
                 cmd.Parameters.AddWithValue("@estado", cli.estado);
                 cn.Open();
                 int i = cmd.ExecuteNonQuery();

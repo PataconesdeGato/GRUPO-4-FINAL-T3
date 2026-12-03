@@ -46,8 +46,8 @@ namespace Estampida_Proyecto_____Final___Grupo4
                 entEmpleado c = new entEmpleado();
                 c.dni = txtDni.Text.Trim();
                 c.nombres = txtNombres.Text.Trim();
-                c.cargo = txtCargo.Text.Trim();
-                c.turno = txtTurno.Text.Trim();
+                c.cargo = cmbCargo.Text;
+                c.turno = cmbTurno.Text;
                 c.telefono = txtTelefono.Text.Trim();
                 c.correo = txtCorreo.Text.Trim();
 
@@ -72,8 +72,8 @@ namespace Estampida_Proyecto_____Final___Grupo4
             txtidEmpleado.Text = "";
             txtDni.Text = "";
             txtNombres.Text = "";
-            txtCargo.Text = "";
-            txtTurno.Text = "";
+            cmbCargo.SelectedIndex = -1;
+            cmbTurno.SelectedIndex = -1;
             txtTelefono.Text = "";
             txtCorreo.Text = "";
             cbkEstadoEmpleado.Checked = false;
@@ -87,8 +87,8 @@ namespace Estampida_Proyecto_____Final___Grupo4
                 txtidEmpleado.Text = filaActual.Cells[0].Value.ToString();
                 txtDni.Text = filaActual.Cells[1].Value.ToString();
                 txtNombres.Text = filaActual.Cells[2].Value.ToString();
-                txtCargo.Text = filaActual.Cells[3].Value.ToString();
-                txtTurno.Text = filaActual.Cells[4].Value.ToString();
+                cmbCargo.Text = filaActual.Cells[3].Value.ToString();
+                cmbTurno.Text = filaActual.Cells[4].Value.ToString();
                 txtTelefono.Text = filaActual.Cells[5].Value.ToString();
                 txtCorreo.Text = filaActual.Cells[6].Value.ToString();
                 cbkEstadoEmpleado.Checked = Convert.ToBoolean(filaActual.Cells[7].Value);
@@ -110,8 +110,8 @@ namespace Estampida_Proyecto_____Final___Grupo4
                 c.idEmpleado = int.Parse(txtidEmpleado.Text.Trim());
                 c.dni = txtDni.Text.Trim();
                 c.nombres = txtNombres.Text.Trim();
-                c.cargo = txtCargo.Text.Trim();
-                c.turno = txtTurno.Text.Trim();
+                c.cargo = cmbCargo.Text;
+                c.turno = cmbTurno.Text;
                 c.telefono = txtTelefono.Text.Trim();
                 c.correo = txtCorreo.Text.Trim();
                 c.estado = cbkEstadoEmpleado.Checked;

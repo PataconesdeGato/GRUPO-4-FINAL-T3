@@ -18,13 +18,14 @@ namespace CAPA_DATOS_
         {
             DataTable dt = new DataTable();
             using (SqlConnection cn = Conexion.Instancia.Conectar())
-            using (SqlDataAdapter da = new SqlDataAdapter(@"
-                SELECT idInsumo, codigo, nombre, unidadMedida, stockAlmacen, stockCocina, stockMinimo
-                FROM mant.Insumo
-                WHERE estado = 1
-                ORDER BY nombre", cn))
+            using (SqlCommand cmd = new SqlCommand("mant.usp_Insumo_Listar", cn))
             {
-                da.Fill(dt);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@soloActivos", 1);
+                using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                {
+                    da.Fill(dt);
+                }
             }
             return dt;
         }

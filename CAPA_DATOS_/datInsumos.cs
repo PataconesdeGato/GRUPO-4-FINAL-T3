@@ -30,9 +30,9 @@ namespace CAPA_DATOS_
                     entInsumos ins = new entInsumos();
                     ins.idInsumo = Convert.ToInt32(dr["idInsumo"]);
                     ins.idCategoriaInsumo = Convert.ToInt32(dr["idCategoriaInsumo"]);
-                    ins.categoria = dr["categoria"].ToString(); // Si tu SP cruza datos
-                    ins.descripcion = dr["descripcion"].ToString();
-                    ins.stock = Convert.ToDecimal(dr["stock"]);
+                    ins.categoria = dr["categoria"].ToString();
+                    ins.descripcion = dr["nombre"].ToString();
+                    ins.stock = Convert.ToDecimal(dr["stockAlmacen"]);
                     ins.unidadMedida = dr["unidadMedida"].ToString();
                     ins.estado = Convert.ToBoolean(dr["estado"]);
                     lista.Add(ins);
@@ -52,10 +52,12 @@ namespace CAPA_DATOS_
                 SqlConnection cn = Conexion.Instancia.Conectar();
                 cmd = new SqlCommand("mant.usp_Insumo_Insertar", cn);
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@idCategoriaInsumo", ins.idCategoriaInsumo);
-                cmd.Parameters.AddWithValue("@descripcion", ins.descripcion);
-                cmd.Parameters.AddWithValue("@stock", ins.stock);
+                cmd.Parameters.AddWithValue("@codigo", "INS-" + DateTime.Now.ToString("yyMMddHHmmss"));
+                cmd.Parameters.AddWithValue("@nombre", ins.descripcion);
                 cmd.Parameters.AddWithValue("@unidadMedida", ins.unidadMedida);
+                cmd.Parameters.AddWithValue("@idCategoriaInsumo", ins.idCategoriaInsumo);
+                cmd.Parameters.AddWithValue("@stockInicial", ins.stock);
+                cmd.Parameters.AddWithValue("@stockMinimo", 0);
                 cn.Open();
                 int i = cmd.ExecuteNonQuery();
                 if (i > 0) inserta = true;
@@ -75,10 +77,11 @@ namespace CAPA_DATOS_
                 cmd = new SqlCommand("mant.usp_Insumo_Editar", cn);
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@idInsumo", ins.idInsumo);
-                cmd.Parameters.AddWithValue("@idCategoriaInsumo", ins.idCategoriaInsumo);
-                cmd.Parameters.AddWithValue("@descripcion", ins.descripcion);
-                cmd.Parameters.AddWithValue("@stock", ins.stock);
+                cmd.Parameters.AddWithValue("@codigo", "INS-" + ins.idInsumo.ToString("D3"));
+                cmd.Parameters.AddWithValue("@nombre", ins.descripcion);
                 cmd.Parameters.AddWithValue("@unidadMedida", ins.unidadMedida);
+                cmd.Parameters.AddWithValue("@idCategoriaInsumo", ins.idCategoriaInsumo);
+                cmd.Parameters.AddWithValue("@stockMinimo", 0);
                 cmd.Parameters.AddWithValue("@estado", ins.estado);
                 cn.Open();
                 int i = cmd.ExecuteNonQuery();

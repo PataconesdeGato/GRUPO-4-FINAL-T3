@@ -34,6 +34,9 @@
             this.lblPedidoActual = new System.Windows.Forms.Label();
             this.dgvHistorialPreparacion = new System.Windows.Forms.DataGridView();
             this.lblHistorial = new System.Windows.Forms.Label();
+            this.lblPrepSel = new System.Windows.Forms.Label();
+            this.cboEstadoPrep = new System.Windows.Forms.ComboBox();
+            this.btnActualizarEstadoPrep = new System.Windows.Forms.Button();
             this.tabPrePreparaciones = new System.Windows.Forms.TabPage();
             this.dgvPrePreparaciones = new System.Windows.Forms.DataGridView();
             this.grpPrePrep = new System.Windows.Forms.GroupBox();
@@ -107,6 +110,9 @@
             // tabPreparacionPedidos
             // 
             this.tabPreparacionPedidos.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.tabPreparacionPedidos.Controls.Add(this.btnActualizarEstadoPrep);
+            this.tabPreparacionPedidos.Controls.Add(this.cboEstadoPrep);
+            this.tabPreparacionPedidos.Controls.Add(this.lblPrepSel);
             this.tabPreparacionPedidos.Controls.Add(this.dgvHistorialPreparacion);
             this.tabPreparacionPedidos.Controls.Add(this.lblHistorial);
             this.tabPreparacionPedidos.Controls.Add(this.splitPrincipal);
@@ -122,6 +128,7 @@
             this.splitPrincipal.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.splitPrincipal.Location = new System.Drawing.Point(8, 8);
             this.splitPrincipal.Name = "splitPrincipal";
+            this.splitPrincipal.Orientation = System.Windows.Forms.Orientation.Horizontal;
             // 
             // splitPrincipal.Panel1
             // 
@@ -138,15 +145,15 @@
             this.splitPrincipal.Panel2.Controls.Add(this.dgvDetallePlatos);
             this.splitPrincipal.Panel2.Controls.Add(this.lblPlatosTitulo);
             this.splitPrincipal.Panel2.Controls.Add(this.lblPedidoActual);
-            this.splitPrincipal.Size = new System.Drawing.Size(1024, 420);
-            this.splitPrincipal.SplitterDistance = 420;
+            this.splitPrincipal.Size = new System.Drawing.Size(1024, 415);
+            this.splitPrincipal.SplitterDistance = 135;
             this.splitPrincipal.TabIndex = 0;
             // 
             // lblSubIzq
             // 
             this.lblSubIzq.AutoSize = true;
             this.lblSubIzq.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblSubIzq.Location = new System.Drawing.Point(10, 10);
+            this.lblSubIzq.Location = new System.Drawing.Point(10, 8);
             this.lblSubIzq.Name = "lblSubIzq";
             this.lblSubIzq.Size = new System.Drawing.Size(277, 19);
             this.lblSubIzq.TabIndex = 0;
@@ -157,12 +164,12 @@
             this.dgvPedidosPendientes.AllowUserToAddRows = false;
             this.dgvPedidosPendientes.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvPedidosPendientes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvPedidosPendientes.Location = new System.Drawing.Point(10, 35);
+            this.dgvPedidosPendientes.Location = new System.Drawing.Point(10, 30);
             this.dgvPedidosPendientes.Name = "dgvPedidosPendientes";
             this.dgvPedidosPendientes.ReadOnly = true;
             this.dgvPedidosPendientes.RowHeadersVisible = false;
             this.dgvPedidosPendientes.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvPedidosPendientes.Size = new System.Drawing.Size(398, 370);
+            this.dgvPedidosPendientes.Size = new System.Drawing.Size(1002, 96);
             this.dgvPedidosPendientes.TabIndex = 1;
             this.dgvPedidosPendientes.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPedidosPendientes_CellClick);
             // 
@@ -171,17 +178,17 @@
             this.lblPedidoActual.AutoSize = true;
             this.lblPedidoActual.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblPedidoActual.ForeColor = System.Drawing.Color.DarkSlateBlue;
-            this.lblPedidoActual.Location = new System.Drawing.Point(12, 10);
+            this.lblPedidoActual.Location = new System.Drawing.Point(10, 6);
             this.lblPedidoActual.Name = "lblPedidoActual";
             this.lblPedidoActual.Size = new System.Drawing.Size(278, 20);
             this.lblPedidoActual.TabIndex = 0;
-            this.lblPedidoActual.Text = "Seleccione un pedido de la izquierda...";
+            this.lblPedidoActual.Text = "Seleccione un pedido arriba...";
             // 
             // lblPlatosTitulo
             // 
             this.lblPlatosTitulo.AutoSize = true;
             this.lblPlatosTitulo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblPlatosTitulo.Location = new System.Drawing.Point(12, 38);
+            this.lblPlatosTitulo.Location = new System.Drawing.Point(10, 28);
             this.lblPlatosTitulo.Name = "lblPlatosTitulo";
             this.lblPlatosTitulo.Size = new System.Drawing.Size(219, 15);
             this.lblPlatosTitulo.TabIndex = 1;
@@ -192,34 +199,36 @@
             this.dgvDetallePlatos.AllowUserToAddRows = false;
             this.dgvDetallePlatos.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvDetallePlatos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvDetallePlatos.Location = new System.Drawing.Point(12, 58);
+            this.dgvDetallePlatos.Location = new System.Drawing.Point(10, 48);
             this.dgvDetallePlatos.Name = "dgvDetallePlatos";
             this.dgvDetallePlatos.ReadOnly = true;
             this.dgvDetallePlatos.RowHeadersVisible = false;
-            this.dgvDetallePlatos.Size = new System.Drawing.Size(575, 110);
+            this.dgvDetallePlatos.Size = new System.Drawing.Size(445, 145);
             this.dgvDetallePlatos.TabIndex = 2;
             // 
             // lblInsumosTitulo
             // 
             this.lblInsumosTitulo.AutoSize = true;
             this.lblInsumosTitulo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblInsumosTitulo.Location = new System.Drawing.Point(12, 175);
+            this.lblInsumosTitulo.Location = new System.Drawing.Point(468, 28);
             this.lblInsumosTitulo.Name = "lblInsumosTitulo";
             this.lblInsumosTitulo.Size = new System.Drawing.Size(278, 15);
             this.lblInsumosTitulo.TabIndex = 3;
-            this.lblInsumosTitulo.Text = "Insumos Requeridos por Receta vs. Stock Cocina:";
+            this.lblInsumosTitulo.Text = "Insumos en Cocina (Ingrese Cantidad a Usar):";
             // 
             // dgvInsumosReceta
             // 
             this.dgvInsumosReceta.AllowUserToAddRows = false;
             this.dgvInsumosReceta.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvInsumosReceta.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvInsumosReceta.Location = new System.Drawing.Point(12, 195);
+            this.dgvInsumosReceta.Location = new System.Drawing.Point(468, 48);
             this.dgvInsumosReceta.Name = "dgvInsumosReceta";
-            this.dgvInsumosReceta.ReadOnly = true;
+            this.dgvInsumosReceta.ReadOnly = false;
             this.dgvInsumosReceta.RowHeadersVisible = false;
-            this.dgvInsumosReceta.Size = new System.Drawing.Size(575, 125);
+            this.dgvInsumosReceta.Size = new System.Drawing.Size(544, 145);
             this.dgvInsumosReceta.TabIndex = 4;
+            this.dgvInsumosReceta.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvInsumosReceta_CellEndEdit);
+            this.dgvInsumosReceta.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.dgvInsumosReceta_DataError);
             // 
             // grpAccionesChef
             // 
@@ -227,9 +236,9 @@
             this.grpAccionesChef.Controls.Add(this.cboChef);
             this.grpAccionesChef.Controls.Add(this.lblChef);
             this.grpAccionesChef.Controls.Add(this.btnConfirmarPedido);
-            this.grpAccionesChef.Location = new System.Drawing.Point(12, 326);
+            this.grpAccionesChef.Location = new System.Drawing.Point(10, 198);
             this.grpAccionesChef.Name = "grpAccionesChef";
-            this.grpAccionesChef.Size = new System.Drawing.Size(575, 80);
+            this.grpAccionesChef.Size = new System.Drawing.Size(1002, 68);
             this.grpAccionesChef.TabIndex = 5;
             this.grpAccionesChef.TabStop = false;
             this.grpAccionesChef.Text = "Flujo de Aprobación y Asignación (Jefe de Cocina)";
@@ -240,9 +249,9 @@
             this.btnConfirmarPedido.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnConfirmarPedido.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnConfirmarPedido.ForeColor = System.Drawing.Color.White;
-            this.btnConfirmarPedido.Location = new System.Drawing.Point(12, 30);
+            this.btnConfirmarPedido.Location = new System.Drawing.Point(15, 22);
             this.btnConfirmarPedido.Name = "btnConfirmarPedido";
-            this.btnConfirmarPedido.Size = new System.Drawing.Size(145, 35);
+            this.btnConfirmarPedido.Size = new System.Drawing.Size(155, 35);
             this.btnConfirmarPedido.TabIndex = 0;
             this.btnConfirmarPedido.Text = "1. Confirmar Pedido";
             this.btnConfirmarPedido.UseVisualStyleBackColor = false;
@@ -251,7 +260,7 @@
             // lblChef
             // 
             this.lblChef.AutoSize = true;
-            this.lblChef.Location = new System.Drawing.Point(170, 20);
+            this.lblChef.Location = new System.Drawing.Point(190, 14);
             this.lblChef.Name = "lblChef";
             this.lblChef.Size = new System.Drawing.Size(96, 17);
             this.lblChef.TabIndex = 1;
@@ -261,9 +270,9 @@
             // 
             this.cboChef.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboChef.FormattingEnabled = true;
-            this.cboChef.Location = new System.Drawing.Point(170, 40);
+            this.cboChef.Location = new System.Drawing.Point(190, 34);
             this.cboChef.Name = "cboChef";
-            this.cboChef.Size = new System.Drawing.Size(185, 24);
+            this.cboChef.Size = new System.Drawing.Size(220, 24);
             this.cboChef.TabIndex = 2;
             // 
             // btnIniciarPreparacion
@@ -272,9 +281,9 @@
             this.btnIniciarPreparacion.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnIniciarPreparacion.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnIniciarPreparacion.ForeColor = System.Drawing.Color.White;
-            this.btnIniciarPreparacion.Location = new System.Drawing.Point(368, 30);
+            this.btnIniciarPreparacion.Location = new System.Drawing.Point(430, 22);
             this.btnIniciarPreparacion.Name = "btnIniciarPreparacion";
-            this.btnIniciarPreparacion.Size = new System.Drawing.Size(195, 35);
+            this.btnIniciarPreparacion.Size = new System.Drawing.Size(205, 35);
             this.btnIniciarPreparacion.TabIndex = 3;
             this.btnIniciarPreparacion.Text = "3. Iniciar Preparación";
             this.btnIniciarPreparacion.UseVisualStyleBackColor = false;
@@ -284,23 +293,60 @@
             // 
             this.lblHistorial.AutoSize = true;
             this.lblHistorial.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.lblHistorial.Location = new System.Drawing.Point(8, 434);
+            this.lblHistorial.Location = new System.Drawing.Point(8, 430);
             this.lblHistorial.Name = "lblHistorial";
             this.lblHistorial.Size = new System.Drawing.Size(242, 16);
             this.lblHistorial.TabIndex = 1;
             this.lblHistorial.Text = "Órdenes de Preparación Registradas:";
+            // 
+            // lblPrepSel
+            // 
+            this.lblPrepSel.AutoSize = true;
+            this.lblPrepSel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblPrepSel.ForeColor = System.Drawing.Color.DarkSlateBlue;
+            this.lblPrepSel.Location = new System.Drawing.Point(275, 430);
+            this.lblPrepSel.Name = "lblPrepSel";
+            this.lblPrepSel.Size = new System.Drawing.Size(145, 15);
+            this.lblPrepSel.TabIndex = 3;
+            this.lblPrepSel.Text = "Preparación: Ninguna";
+            // 
+            // cboEstadoPrep
+            // 
+            this.cboEstadoPrep.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboEstadoPrep.FormattingEnabled = true;
+            this.cboEstadoPrep.Location = new System.Drawing.Point(465, 426);
+            this.cboEstadoPrep.Name = "cboEstadoPrep";
+            this.cboEstadoPrep.Size = new System.Drawing.Size(160, 24);
+            this.cboEstadoPrep.TabIndex = 4;
+            // 
+            // btnActualizarEstadoPrep
+            // 
+            this.btnActualizarEstadoPrep.BackColor = System.Drawing.Color.SeaGreen;
+            this.btnActualizarEstadoPrep.Enabled = false;
+            this.btnActualizarEstadoPrep.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnActualizarEstadoPrep.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnActualizarEstadoPrep.ForeColor = System.Drawing.Color.White;
+            this.btnActualizarEstadoPrep.Location = new System.Drawing.Point(635, 424);
+            this.btnActualizarEstadoPrep.Name = "btnActualizarEstadoPrep";
+            this.btnActualizarEstadoPrep.Size = new System.Drawing.Size(155, 28);
+            this.btnActualizarEstadoPrep.TabIndex = 5;
+            this.btnActualizarEstadoPrep.Text = "Actualizar Estado";
+            this.btnActualizarEstadoPrep.UseVisualStyleBackColor = false;
+            this.btnActualizarEstadoPrep.Click += new System.EventHandler(this.btnActualizarEstadoPrep_Click);
             // 
             // dgvHistorialPreparacion
             // 
             this.dgvHistorialPreparacion.AllowUserToAddRows = false;
             this.dgvHistorialPreparacion.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvHistorialPreparacion.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvHistorialPreparacion.Location = new System.Drawing.Point(8, 455);
+            this.dgvHistorialPreparacion.Location = new System.Drawing.Point(8, 456);
             this.dgvHistorialPreparacion.Name = "dgvHistorialPreparacion";
             this.dgvHistorialPreparacion.ReadOnly = true;
             this.dgvHistorialPreparacion.RowHeadersVisible = false;
-            this.dgvHistorialPreparacion.Size = new System.Drawing.Size(1024, 115);
+            this.dgvHistorialPreparacion.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvHistorialPreparacion.Size = new System.Drawing.Size(1024, 118);
             this.dgvHistorialPreparacion.TabIndex = 2;
+            this.dgvHistorialPreparacion.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvHistorialPreparacion_CellClick);
             // 
             // tabPrePreparaciones
             // 
@@ -467,6 +513,9 @@
         private System.Windows.Forms.ComboBox cboChef;
         private System.Windows.Forms.Button btnIniciarPreparacion;
         private System.Windows.Forms.Label lblHistorial;
+        private System.Windows.Forms.Label lblPrepSel;
+        private System.Windows.Forms.ComboBox cboEstadoPrep;
+        private System.Windows.Forms.Button btnActualizarEstadoPrep;
         private System.Windows.Forms.DataGridView dgvHistorialPreparacion;
         private System.Windows.Forms.TabPage tabPrePreparaciones;
         private System.Windows.Forms.GroupBox grpPrePrep;

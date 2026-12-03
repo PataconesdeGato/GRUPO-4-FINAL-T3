@@ -18,15 +18,13 @@ namespace CAPA_DATOS_
         {
             DataTable dt = new DataTable();
             using (SqlConnection cn = Conexion.Instancia.Conectar())
-            using (SqlDataAdapter da = new SqlDataAdapter(@"
-                SELECT ing.idIngreso, ing.fecha, ing.idOrdenCompra, p.razonSocial AS proveedor,
-                       ing.tipoDocumento, ing.numeroDocumento, ing.estado
-                FROM core.IngresoInsumos ing
-                INNER JOIN core.OrdenCompra oc ON oc.idOrdenCompra = ing.idOrdenCompra
-                INNER JOIN mant.Proveedor p ON p.idProveedor = oc.idProveedor
-                ORDER BY ing.idIngreso DESC", cn))
+            using (SqlCommand cmd = new SqlCommand("core.usp_IngresoInsumos_Listar", cn))
             {
-                da.Fill(dt);
+                cmd.CommandType = CommandType.StoredProcedure;
+                using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                {
+                    da.Fill(dt);
+                }
             }
             return dt;
         }

@@ -21,12 +21,27 @@ namespace CAPA_LOGICA_
 
         public void RegistrarPreparacion(ent_Preparacion prep)
         {
+            RegistrarPreparacionConConsumo(prep, null);
+        }
+
+        public void RegistrarPreparacionConConsumo(ent_Preparacion prep, Dictionary<int, decimal> insumosUsados)
+        {
             if (prep.idPedido <= 0)
                 throw new Exception("Debe seleccionar un Pedido válido.");
             if (prep.idUsuario <= 0)
                 throw new Exception("Debe seleccionar un Usuario responsable.");
 
-            dat_Preparacion.Instancia.RegistrarPreparacion(prep);
+            dat_Preparacion.Instancia.RegistrarPreparacionConConsumo(prep, insumosUsados);
+        }
+
+        public void CambiarEstadoPreparacion(int idPreparacion, string nuevoEstado)
+        {
+            if (idPreparacion <= 0)
+                throw new Exception("Seleccione una orden de preparación registrada.");
+            if (string.IsNullOrWhiteSpace(nuevoEstado))
+                throw new Exception("Seleccione un estado válido.");
+
+            dat_Preparacion.Instancia.CambiarEstadoPreparacion(idPreparacion, nuevoEstado);
         }
 
         public DataTable CargarPedidos()
@@ -60,53 +75,20 @@ namespace CAPA_LOGICA_
             dtResultado.Columns.Add("idInsumo", typeof(int));
             dtResultado.Columns.Add("Insumo", typeof(string));
             dtResultado.Columns.Add("Unidad", typeof(string));
-            dtResultado.Columns.Add("CantidadRequerida", typeof(decimal));
-            dtResultado.Columns.Add("StockDisponible", typeof(decimal));
-            dtResultado.Columns.Add("EstadoStock", typeof(string));
+            dtResultado.Columns.Add("StockCocina", typeof(decimal));
+            dtResultado.Columns.Add("CantidadUsar", typeof(decimal));
+            dtResultado.Columns.Add("Disponibilidad", typeof(string));
 
-            DataTable dtDetallePedido = dat_Preparacion.Instancia.ListarDetallePedido(idPedido);
-            DataTable dtRecetas = dat_Preparacion.Instancia.ListarRecetas();
             DataTable dtInsumos = dat_Preparacion.Instancia.ListarInsumosStock();
-
-            Dictionary<int, decimal> requeridos = new Dictionary<int, decimal>();
-
-            foreach (DataRow pedRow in dtDetallePedido.Rows)
+            foreach (DataRow insRow in dtInsumos.Rows)
             {
-                int idProducto = Convert.ToInt32(pedRow["idProducto"]);
-                int cantPlatos = Convert.ToInt32(pedRow["cantidad"]);
+                int idInsumo = Convert.ToInt32(insRow["idInsumo"]);
+                string nombre = insRow["nombre"].ToString();
+                string unidad = insRow["unidadMedida"].ToString();
+                decimal stockCocina = Convert.ToDecimal(insRow["stockCocina"]);
+                string disp = stockCocina.ToString("N2") + " / 0";
 
-                DataRow[] recetasProd = dtRecetas.Select("idProducto = " + idProducto);
-                if (recetasProd.Length > 0)
-                {
-                    int idReceta = Convert.ToInt32(recetasProd[0]["idReceta"]);
-                    DataTable dtRecDet = dat_Preparacion.Instancia.ListarRecetaDetalle(idReceta);
-
-                    foreach (DataRow rdRow in dtRecDet.Rows)
-                    {
-                        int idInsumo = Convert.ToInt32(rdRow["idInsumo"]);
-                        decimal cantPorPlato = Convert.ToDecimal(rdRow["cantidad"]);
-                        decimal totalInsumo = cantPlatos * cantPorPlato;
-
-                        if (requeridos.ContainsKey(idInsumo))
-                            requeridos[idInsumo] += totalInsumo;
-                        else
-                            requeridos[idInsumo] = totalInsumo;
-                    }
-                }
-            }
-
-            foreach (var item in requeridos)
-            {
-                DataRow[] insRows = dtInsumos.Select("idInsumo = " + item.Key);
-                if (insRows.Length > 0)
-                {
-                    string nombre = insRows[0]["nombre"].ToString();
-                    string unidad = insRows[0]["unidadMedida"].ToString();
-                    decimal stockCocina = Convert.ToDecimal(insRows[0]["stockCocina"]);
-                    string estado = stockCocina >= item.Value ? "OK" : "Falta Stock";
-
-                    dtResultado.Rows.Add(item.Key, nombre, unidad, item.Value, stockCocina, estado);
-                }
+                dtResultado.Rows.Add(idInsumo, nombre, unidad, stockCocina, 0m, disp);
             }
 
             return dtResultado;

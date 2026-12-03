@@ -49,6 +49,7 @@
     <Compile Include="datProductos.cs" />
     <Compile Include="datProvedor.cs" />
     <Compile Include="datRecetas.cs" />
+    <Compile Include="datReserva.cs" />
     <Compile Include="dat_Categoria_Insumos.cs" />
     <Compile Include="dat_Categoria_Productos.cs" />
     <Compile Include="dat_Preparacion.cs" />

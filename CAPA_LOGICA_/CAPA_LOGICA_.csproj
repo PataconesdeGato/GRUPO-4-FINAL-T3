@@ -48,6 +48,7 @@
     <Compile Include="logProductos.cs" />
     <Compile Include="logProvedor.cs" />
     <Compile Include="logRecetas.cs" />
+    <Compile Include="logReserva.cs" />
     <Compile Include="Log_Categoria_Productos.cs" />
     <Compile Include="Log_Categoria_Insumos.cs" />
     <Compile Include="log_Preparacion.cs" />

@@ -558,7 +558,7 @@
             this.btnVerDisponibles.Text = "Ver mesas disponibles";
             this.btnVerDisponibles.UseVisualStyleBackColor = false;
             // 
-            // nudComensales
+            // lblHora
             // 
             this.nudComensales.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.nudComensales.Location = new System.Drawing.Point(596, 49);

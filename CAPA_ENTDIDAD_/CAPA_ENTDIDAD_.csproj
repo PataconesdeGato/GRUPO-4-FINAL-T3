@@ -45,6 +45,7 @@
     <Compile Include="entEmpleado.cs" />
     <Compile Include="entInsumos.cs" />
     <Compile Include="entMesas.cs" />
+    <Compile Include="entPedido.cs" />
     <Compile Include="entProductos.cs" />
     <Compile Include="entProvedor.cs" />
     <Compile Include="entRecetas.cs" />

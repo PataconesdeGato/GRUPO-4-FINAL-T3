@@ -45,6 +45,7 @@
     <Compile Include="logEmpleado.cs" />
     <Compile Include="logInsumos.cs" />
     <Compile Include="logMesas.cs" />
+    <Compile Include="logPedido.cs" />
     <Compile Include="logProductos.cs" />
     <Compile Include="logProvedor.cs" />
     <Compile Include="logRecetas.cs" />

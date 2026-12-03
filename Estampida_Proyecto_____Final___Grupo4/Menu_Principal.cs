@@ -1,3 +1,4 @@
+using Estampida_Proyecto____Final___Grupo4;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -96,8 +97,8 @@ namespace Estampida_Proyecto_____Final___Grupo4
 
         private void btn_Venta_a_Pedido_Click(object sender, EventArgs e)
         {
-            //Venta_a_Pedido ventana = new Venta_a_Pedido();
-            //ventana.Show();
+            VentaPedido ventana = new VentaPedido();
+            ventana.Show();
         }
 
         private void btn_Inventario_fisico_Click(object sender, EventArgs e)
@@ -180,6 +181,11 @@ namespace Estampida_Proyecto_____Final___Grupo4
             ReservaMesa mesas = new ReservaMesa();
             mesas.Show();
             this.Hide();
+        }
+
+        private void Menu_Principal_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

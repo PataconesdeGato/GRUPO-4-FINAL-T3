@@ -2,14 +2,8 @@
 {
     partial class Venta_a_Pedido
     {
-        /// <summary>
-        /// Variable requerida por el diseñador.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Limpiar los recursos que se estén usando.
-        /// </summary>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -23,609 +17,371 @@
 
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.grpReserva = new System.Windows.Forms.GroupBox();
-            this.lblCodigoVale = new System.Windows.Forms.Label();
-            this.txtCodigoVale = new System.Windows.Forms.TextBox();
+            this.pnlIzquierda = new System.Windows.Forms.Panel();
+            this.dgvCarta = new System.Windows.Forms.DataGridView();
+            this.cmbCategoria = new System.Windows.Forms.ComboBox();
+            this.lblFiltroCat = new System.Windows.Forms.Label();
+            this.pnlSuperiorReserva = new System.Windows.Forms.Panel();
+            this.lblEstadoReservaMesa = new System.Windows.Forms.Label();
+            this.cmbMesasLibres = new System.Windows.Forms.ComboBox();
+            this.lblMesaLibre = new System.Windows.Forms.Label();
             this.btnValidarReserva = new System.Windows.Forms.Button();
-            this.lblClienteTitulo = new System.Windows.Forms.Label();
-            this.lblClienteValor = new System.Windows.Forms.Label();
-            this.lblMesaTitulo = new System.Windows.Forms.Label();
-            this.lblMesaValor = new System.Windows.Forms.Label();
-            this.lblComensalesTitulo = new System.Windows.Forms.Label();
-            this.lblComensalesValor = new System.Windows.Forms.Label();
-            this.lblFechaTitulo = new System.Windows.Forms.Label();
-            this.lblFechaValor = new System.Windows.Forms.Label();
-            this.lblReservaTitulo = new System.Windows.Forms.Label();
-            this.lblReservaValor = new System.Windows.Forms.Label();
-            this.lblSinReserva = new System.Windows.Forms.Label();
-            this.dgvMesasLibres = new System.Windows.Forms.DataGridView();
-            this.colMesa = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colCapacidad = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colUbicacion = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.btnUsarMesa = new System.Windows.Forms.Button();
-            this.grpPedido = new System.Windows.Forms.GroupBox();
-            this.lblPedidoTitulo = new System.Windows.Forms.Label();
-            this.lblPedidoValor = new System.Windows.Forms.Label();
-            this.lblMeseroTitulo = new System.Windows.Forms.Label();
-            this.lblMeseroValor = new System.Windows.Forms.Label();
-            this.lblMesaPedidoTitulo = new System.Windows.Forms.Label();
-            this.lblMesaPedidoValor = new System.Windows.Forms.Label();
-            this.lblHoraTitulo = new System.Windows.Forms.Label();
-            this.lblHoraValor = new System.Windows.Forms.Label();
-            this.dgvDetallePedido = new System.Windows.Forms.DataGridView();
+            this.txtCodigoReserva = new System.Windows.Forms.TextBox();
+            this.lblCodigoReserva = new System.Windows.Forms.Label();
+            this.lblSubtitulo = new System.Windows.Forms.Label();
+            this.lblTitulo = new System.Windows.Forms.Label();
+            this.pnlDerecha = new System.Windows.Forms.Panel();
+            this.btnSeguirAgregando = new System.Windows.Forms.Button();
+            this.btnGrabarPedido = new System.Windows.Forms.Button();
+            this.btnQuitarItem = new System.Windows.Forms.Button();
+            this.lblTotal = new System.Windows.Forms.Label();
+            this.dgvPedido = new System.Windows.Forms.DataGridView();
             this.colProducto = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCantidad = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colPrecio = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colSubtotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colModificacion = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.lblTotal = new System.Windows.Forms.Label();
-            this.btnQuitarItem = new System.Windows.Forms.Button();
-            this.btnModificarItem = new System.Windows.Forms.Button();
-            this.grpCarta = new System.Windows.Forms.GroupBox();
-            this.lblCategoria = new System.Windows.Forms.Label();
-            this.cboCategoria = new System.Windows.Forms.ComboBox();
-            this.lblBuscar = new System.Windows.Forms.Label();
-            this.txtBuscar = new System.Windows.Forms.TextBox();
-            this.dgvCarta = new System.Windows.Forms.DataGridView();
-            this.colCartaProducto = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colCartaCategoria = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colCartaPrecio = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.lblCantidad = new System.Windows.Forms.Label();
-            this.nudCantidad = new System.Windows.Forms.NumericUpDown();
-            this.lblModificacion = new System.Windows.Forms.Label();
-            this.txtModificacion = new System.Windows.Forms.TextBox();
-            this.btnAgregar = new System.Windows.Forms.Button();
-            this.lblEstadoTitulo = new System.Windows.Forms.Label();
-            this.lblEstadoValor = new System.Windows.Forms.Label();
-            this.btnAnularPedido = new System.Windows.Forms.Button();
-            this.btnEnviarCocina = new System.Windows.Forms.Button();
-            this.btnNuevoPedido = new System.Windows.Forms.Button();
-            this.btnCerrar = new System.Windows.Forms.Button();
-            this.ssEstado = new System.Windows.Forms.StatusStrip();
-            this.tsslListo = new System.Windows.Forms.ToolStripStatusLabel();
-            this.tsslUsuario = new System.Windows.Forms.ToolStripStatusLabel();
-            this.grpReserva.SuspendLayout();
-            this.grpPedido.SuspendLayout();
-            this.grpCarta.SuspendLayout();
+            this.lblPedidoActual = new System.Windows.Forms.Label();
+            this.pnlIzquierda.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvCarta)).BeginInit();
+            this.pnlSuperiorReserva.SuspendLayout();
+            this.pnlDerecha.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPedido)).BeginInit();
             this.SuspendLayout();
-
-            // grpReserva
-            this.grpReserva.Controls.Add(this.lblCodigoVale);
-            this.grpReserva.Controls.Add(this.txtCodigoVale);
-            this.grpReserva.Controls.Add(this.btnValidarReserva);
-            this.grpReserva.Controls.Add(this.lblClienteTitulo);
-            this.grpReserva.Controls.Add(this.lblClienteValor);
-            this.grpReserva.Controls.Add(this.lblMesaTitulo);
-            this.grpReserva.Controls.Add(this.lblMesaValor);
-            this.grpReserva.Controls.Add(this.lblComensalesTitulo);
-            this.grpReserva.Controls.Add(this.lblComensalesValor);
-            this.grpReserva.Controls.Add(this.lblFechaTitulo);
-            this.grpReserva.Controls.Add(this.lblFechaValor);
-            this.grpReserva.Controls.Add(this.lblReservaTitulo);
-            this.grpReserva.Controls.Add(this.lblReservaValor);
-            this.grpReserva.Controls.Add(this.lblSinReserva);
-            this.grpReserva.Controls.Add(this.dgvMesasLibres);
-            this.grpReserva.Controls.Add(this.btnUsarMesa);
-            this.grpReserva.Location = new System.Drawing.Point(12, 12);
-            this.grpReserva.Name = "grpReserva";
-            this.grpReserva.Size = new System.Drawing.Size(520, 340);
-            this.grpReserva.TabStop = false;
-            this.grpReserva.Text = "Mesa y reserva";
-
-            // lblCodigoVale
-            this.lblCodigoVale.AutoSize = true;
-            this.lblCodigoVale.Location = new System.Drawing.Point(14, 30);
-            this.lblCodigoVale.Name = "lblCodigoVale";
-            this.lblCodigoVale.Text = "Código de vale:";
-
-            // txtCodigoVale
-            this.txtCodigoVale.Location = new System.Drawing.Point(108, 27);
-            this.txtCodigoVale.MaxLength = 10;
-            this.txtCodigoVale.Name = "txtCodigoVale";
-            this.txtCodigoVale.Size = new System.Drawing.Size(150, 23);
-            this.txtCodigoVale.Text = "VAL-0047";
-
+            // 
+            // pnlIzquierda
+            // 
+            this.pnlIzquierda.BackColor = System.Drawing.Color.FromArgb(246, 244, 241);
+            this.pnlIzquierda.Controls.Add(this.dgvCarta);
+            this.pnlIzquierda.Controls.Add(this.cmbCategoria);
+            this.pnlIzquierda.Controls.Add(this.lblFiltroCat);
+            this.pnlIzquierda.Controls.Add(this.pnlSuperiorReserva);
+            this.pnlIzquierda.Controls.Add(this.lblSubtitulo);
+            this.pnlIzquierda.Controls.Add(this.lblTitulo);
+            this.pnlIzquierda.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlIzquierda.Location = new System.Drawing.Point(0, 0);
+            this.pnlIzquierda.Name = "pnlIzquierda";
+            this.pnlIzquierda.Padding = new System.Windows.Forms.Padding(20);
+            this.pnlIzquierda.Size = new System.Drawing.Size(760, 650);
+            this.pnlIzquierda.TabIndex = 0;
+            // 
+            // dgvCarta
+            // 
+            this.dgvCarta.AllowUserToAddRows = false;
+            this.dgvCarta.AllowUserToDeleteRows = false;
+            this.dgvCarta.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvCarta.BackgroundColor = System.Drawing.Color.White;
+            this.dgvCarta.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvCarta.Location = new System.Drawing.Point(23, 205);
+            this.dgvCarta.Name = "dgvCarta";
+            this.dgvCarta.RowHeadersVisible = false;
+            this.dgvCarta.Size = new System.Drawing.Size(714, 422);
+            this.dgvCarta.TabIndex = 5;
+            this.dgvCarta.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCarta_CellDoubleClick);
+            // 
+            // cmbCategoria
+            // 
+            this.cmbCategoria.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbCategoria.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cmbCategoria.FormattingEnabled = true;
+            this.cmbCategoria.Location = new System.Drawing.Point(97, 168);
+            this.cmbCategoria.Name = "cmbCategoria";
+            this.cmbCategoria.Size = new System.Drawing.Size(240, 25);
+            this.cmbCategoria.TabIndex = 4;
+            this.cmbCategoria.SelectedIndexChanged += new System.EventHandler(this.cmbCategoria_SelectedIndexChanged);
+            // 
+            // lblFiltroCat
+            // 
+            this.lblFiltroCat.AutoSize = true;
+            this.lblFiltroCat.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblFiltroCat.Location = new System.Drawing.Point(22, 171);
+            this.lblFiltroCat.Name = "lblFiltroCat";
+            this.lblFiltroCat.Size = new System.Drawing.Size(71, 17);
+            this.lblFiltroCat.TabIndex = 3;
+            this.lblFiltroCat.Text = "Categoría:";
+            // 
+            // pnlSuperiorReserva
+            // 
+            this.pnlSuperiorReserva.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.pnlSuperiorReserva.BackColor = System.Drawing.Color.White;
+            this.pnlSuperiorReserva.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlSuperiorReserva.Controls.Add(this.lblEstadoReservaMesa);
+            this.pnlSuperiorReserva.Controls.Add(this.cmbMesasLibres);
+            this.pnlSuperiorReserva.Controls.Add(this.lblMesaLibre);
+            this.pnlSuperiorReserva.Controls.Add(this.btnValidarReserva);
+            this.pnlSuperiorReserva.Controls.Add(this.txtCodigoReserva);
+            this.pnlSuperiorReserva.Controls.Add(this.lblCodigoReserva);
+            this.pnlSuperiorReserva.Location = new System.Drawing.Point(23, 76);
+            this.pnlSuperiorReserva.Name = "pnlSuperiorReserva";
+            this.pnlSuperiorReserva.Size = new System.Drawing.Size(714, 78);
+            this.pnlSuperiorReserva.TabIndex = 2;
+            // 
+            // lblEstadoReservaMesa
+            // 
+            this.lblEstadoReservaMesa.AutoSize = true;
+            this.lblEstadoReservaMesa.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblEstadoReservaMesa.ForeColor = System.Drawing.Color.FromArgb(46, 125, 50);
+            this.lblEstadoReservaMesa.Location = new System.Drawing.Point(500, 34);
+            this.lblEstadoReservaMesa.Name = "lblEstadoReservaMesa";
+            this.lblEstadoReservaMesa.Size = new System.Drawing.Size(142, 15);
+            this.lblEstadoReservaMesa.TabIndex = 5;
+            this.lblEstadoReservaMesa.Text = "Sin reserva seleccionada";
+            // 
+            // cmbMesasLibres
+            // 
+            this.cmbMesasLibres.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbMesasLibres.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cmbMesasLibres.FormattingEnabled = true;
+            this.cmbMesasLibres.Location = new System.Drawing.Point(281, 30);
+            this.cmbMesasLibres.Name = "cmbMesasLibres";
+            this.cmbMesasLibres.Size = new System.Drawing.Size(205, 25);
+            this.cmbMesasLibres.TabIndex = 4;
+            this.cmbMesasLibres.SelectedIndexChanged += new System.EventHandler(this.cmbMesasLibres_SelectedIndexChanged);
+            // 
+            // lblMesaLibre
+            // 
+            this.lblMesaLibre.AutoSize = true;
+            this.lblMesaLibre.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblMesaLibre.Location = new System.Drawing.Point(278, 10);
+            this.lblMesaLibre.Name = "lblMesaLibre";
+            this.lblMesaLibre.Size = new System.Drawing.Size(112, 15);
+            this.lblMesaLibre.TabIndex = 3;
+            this.lblMesaLibre.Text = "O seleccione mesa:";
+            // 
             // btnValidarReserva
-            this.btnValidarReserva.Location = new System.Drawing.Point(270, 26);
+            // 
+            this.btnValidarReserva.BackColor = System.Drawing.Color.FromArgb(139, 30, 30);
+            this.btnValidarReserva.FlatAppearance.BorderSize = 0;
+            this.btnValidarReserva.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnValidarReserva.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnValidarReserva.ForeColor = System.Drawing.Color.White;
+            this.btnValidarReserva.Location = new System.Drawing.Point(153, 30);
             this.btnValidarReserva.Name = "btnValidarReserva";
-            this.btnValidarReserva.Size = new System.Drawing.Size(130, 26);
+            this.btnValidarReserva.Size = new System.Drawing.Size(112, 26);
+            this.btnValidarReserva.TabIndex = 2;
             this.btnValidarReserva.Text = "Validar reserva";
-            this.btnValidarReserva.UseVisualStyleBackColor = true;
+            this.btnValidarReserva.UseVisualStyleBackColor = false;
             this.btnValidarReserva.Click += new System.EventHandler(this.btnValidarReserva_Click);
-
-            // lblClienteTitulo
-            this.lblClienteTitulo.AutoSize = true;
-            this.lblClienteTitulo.Location = new System.Drawing.Point(14, 70);
-            this.lblClienteTitulo.Name = "lblClienteTitulo";
-            this.lblClienteTitulo.Text = "Cliente:";
-
-            // lblClienteValor
-            this.lblClienteValor.AutoSize = true;
-            this.lblClienteValor.Location = new System.Drawing.Point(130, 70);
-            this.lblClienteValor.Name = "lblClienteValor";
-            this.lblClienteValor.Text = "Ana Torres Vargas";
-
-            // lblMesaTitulo
-            this.lblMesaTitulo.AutoSize = true;
-            this.lblMesaTitulo.Location = new System.Drawing.Point(14, 92);
-            this.lblMesaTitulo.Name = "lblMesaTitulo";
-            this.lblMesaTitulo.Text = "Mesa:";
-
-            // lblMesaValor
-            this.lblMesaValor.AutoSize = true;
-            this.lblMesaValor.Location = new System.Drawing.Point(130, 92);
-            this.lblMesaValor.Name = "lblMesaValor";
-            this.lblMesaValor.Text = "5";
-
-            // lblComensalesTitulo
-            this.lblComensalesTitulo.AutoSize = true;
-            this.lblComensalesTitulo.Location = new System.Drawing.Point(14, 114);
-            this.lblComensalesTitulo.Name = "lblComensalesTitulo";
-            this.lblComensalesTitulo.Text = "Comensales:";
-
-            // lblComensalesValor
-            this.lblComensalesValor.AutoSize = true;
-            this.lblComensalesValor.Location = new System.Drawing.Point(130, 114);
-            this.lblComensalesValor.Name = "lblComensalesValor";
-            this.lblComensalesValor.Text = "4";
-
-            // lblFechaTitulo
-            this.lblFechaTitulo.AutoSize = true;
-            this.lblFechaTitulo.Location = new System.Drawing.Point(14, 136);
-            this.lblFechaTitulo.Name = "lblFechaTitulo";
-            this.lblFechaTitulo.Text = "Fecha y hora:";
-
-            // lblFechaValor
-            this.lblFechaValor.AutoSize = true;
-            this.lblFechaValor.Location = new System.Drawing.Point(130, 136);
-            this.lblFechaValor.Name = "lblFechaValor";
-            this.lblFechaValor.Text = "12/11/2026 19:30";
-
-            // lblReservaTitulo
-            this.lblReservaTitulo.AutoSize = true;
-            this.lblReservaTitulo.Location = new System.Drawing.Point(14, 158);
-            this.lblReservaTitulo.Name = "lblReservaTitulo";
-            this.lblReservaTitulo.Text = "Reserva:";
-
-            // lblReservaValor
-            this.lblReservaValor.AutoSize = true;
-            this.lblReservaValor.ForeColor = System.Drawing.Color.FromArgb(16, 124, 16);
-            this.lblReservaValor.Location = new System.Drawing.Point(130, 158);
-            this.lblReservaValor.Name = "lblReservaValor";
-            this.lblReservaValor.Text = "Vigente";
-
-            // lblSinReserva
-            this.lblSinReserva.AutoSize = true;
-            this.lblSinReserva.ForeColor = System.Drawing.Color.FromArgb(85, 85, 85);
-            this.lblSinReserva.Location = new System.Drawing.Point(14, 196);
-            this.lblSinReserva.Name = "lblSinReserva";
-            this.lblSinReserva.Text = "Sin reserva: seleccione una mesa libre.";
-
-            // dgvMesasLibres
-            this.dgvMesasLibres.AllowUserToAddRows = false;
-            this.dgvMesasLibres.AllowUserToDeleteRows = false;
-            this.dgvMesasLibres.AllowUserToResizeRows = false;
-            this.dgvMesasLibres.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvMesasLibres.BackgroundColor = System.Drawing.Color.White;
-            this.dgvMesasLibres.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.dgvMesasLibres.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvMesasLibres.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.colMesa,
-            this.colCapacidad,
-            this.colUbicacion});
-            this.dgvMesasLibres.Location = new System.Drawing.Point(14, 218);
-            this.dgvMesasLibres.MultiSelect = false;
-            this.dgvMesasLibres.Name = "dgvMesasLibres";
-            this.dgvMesasLibres.ReadOnly = true;
-            this.dgvMesasLibres.RowHeadersVisible = false;
-            this.dgvMesasLibres.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvMesasLibres.Size = new System.Drawing.Size(492, 88);
-
-            // colMesa
-            this.colMesa.HeaderText = "Mesa";
-            this.colMesa.Name = "colMesa";
-            this.colMesa.ReadOnly = true;
-
-            // colCapacidad
-            this.colCapacidad.HeaderText = "Capacidad";
-            this.colCapacidad.Name = "colCapacidad";
-            this.colCapacidad.ReadOnly = true;
-
-            // colUbicacion
-            this.colUbicacion.HeaderText = "Ubicación";
-            this.colUbicacion.Name = "colUbicacion";
-            this.colUbicacion.ReadOnly = true;
-
-            // btnUsarMesa
-            this.btnUsarMesa.Location = new System.Drawing.Point(352, 310);
-            this.btnUsarMesa.Name = "btnUsarMesa";
-            this.btnUsarMesa.Size = new System.Drawing.Size(154, 26);
-            this.btnUsarMesa.Text = "Usar mesa seleccionada";
-            this.btnUsarMesa.UseVisualStyleBackColor = true;
-            this.btnUsarMesa.Click += new System.EventHandler(this.btnUsarMesa_Click);
-
-            // grpPedido
-            this.grpPedido.Controls.Add(this.lblPedidoTitulo);
-            this.grpPedido.Controls.Add(this.lblPedidoValor);
-            this.grpPedido.Controls.Add(this.lblMeseroTitulo);
-            this.grpPedido.Controls.Add(this.lblMeseroValor);
-            this.grpPedido.Controls.Add(this.lblMesaPedidoTitulo);
-            this.grpPedido.Controls.Add(this.lblMesaPedidoValor);
-            this.grpPedido.Controls.Add(this.lblHoraTitulo);
-            this.grpPedido.Controls.Add(this.lblHoraValor);
-            this.grpPedido.Controls.Add(this.dgvDetallePedido);
-            this.grpPedido.Controls.Add(this.lblTotal);
-            this.grpPedido.Controls.Add(this.btnQuitarItem);
-            this.grpPedido.Controls.Add(this.btnModificarItem);
-            this.grpPedido.Location = new System.Drawing.Point(544, 12);
-            this.grpPedido.Name = "grpPedido";
-            this.grpPedido.Size = new System.Drawing.Size(534, 340);
-            this.grpPedido.TabStop = false;
-            this.grpPedido.Text = "Pedido";
-
-            // lblPedidoTitulo
-            this.lblPedidoTitulo.AutoSize = true;
-            this.lblPedidoTitulo.Location = new System.Drawing.Point(14, 28);
-            this.lblPedidoTitulo.Name = "lblPedidoTitulo";
-            this.lblPedidoTitulo.Text = "Pedido:";
-
-            // lblPedidoValor
-            this.lblPedidoValor.AutoSize = true;
-            this.lblPedidoValor.Location = new System.Drawing.Point(70, 28);
-            this.lblPedidoValor.Name = "lblPedidoValor";
-            this.lblPedidoValor.Text = "0023";
-
-            // lblMeseroTitulo
-            this.lblMeseroTitulo.AutoSize = true;
-            this.lblMeseroTitulo.Location = new System.Drawing.Point(150, 28);
-            this.lblMeseroTitulo.Name = "lblMeseroTitulo";
-            this.lblMeseroTitulo.Text = "Mesero:";
-
-            // lblMeseroValor
-            this.lblMeseroValor.AutoSize = true;
-            this.lblMeseroValor.Location = new System.Drawing.Point(212, 28);
-            this.lblMeseroValor.Name = "lblMeseroValor";
-            this.lblMeseroValor.Text = "Lucía Huamán";
-
-            // lblMesaPedidoTitulo
-            this.lblMesaPedidoTitulo.AutoSize = true;
-            this.lblMesaPedidoTitulo.Location = new System.Drawing.Point(14, 50);
-            this.lblMesaPedidoTitulo.Name = "lblMesaPedidoTitulo";
-            this.lblMesaPedidoTitulo.Text = "Mesa:";
-
-            // lblMesaPedidoValor
-            this.lblMesaPedidoValor.AutoSize = true;
-            this.lblMesaPedidoValor.Location = new System.Drawing.Point(70, 50);
-            this.lblMesaPedidoValor.Name = "lblMesaPedidoValor";
-            this.lblMesaPedidoValor.Text = "5";
-
-            // lblHoraTitulo
-            this.lblHoraTitulo.AutoSize = true;
-            this.lblHoraTitulo.Location = new System.Drawing.Point(150, 50);
-            this.lblHoraTitulo.Name = "lblHoraTitulo";
-            this.lblHoraTitulo.Text = "Hora:";
-
-            // lblHoraValor
-            this.lblHoraValor.AutoSize = true;
-            this.lblHoraValor.Location = new System.Drawing.Point(212, 50);
-            this.lblHoraValor.Name = "lblHoraValor";
-            this.lblHoraValor.Text = "19:41";
-
-            // dgvDetallePedido
-            this.dgvDetallePedido.AllowUserToAddRows = false;
-            this.dgvDetallePedido.AllowUserToDeleteRows = false;
-            this.dgvDetallePedido.AllowUserToResizeRows = false;
-            this.dgvDetallePedido.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvDetallePedido.BackgroundColor = System.Drawing.Color.White;
-            this.dgvDetallePedido.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.dgvDetallePedido.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvDetallePedido.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            // 
+            // txtCodigoReserva
+            // 
+            this.txtCodigoReserva.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtCodigoReserva.Location = new System.Drawing.Point(15, 31);
+            this.txtCodigoReserva.Name = "txtCodigoReserva";
+            this.txtCodigoReserva.Size = new System.Drawing.Size(130, 24);
+            this.txtCodigoReserva.TabIndex = 1;
+            // 
+            // lblCodigoReserva
+            // 
+            this.lblCodigoReserva.AutoSize = true;
+            this.lblCodigoReserva.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblCodigoReserva.Location = new System.Drawing.Point(12, 10);
+            this.lblCodigoReserva.Name = "lblCodigoReserva";
+            this.lblCodigoReserva.Size = new System.Drawing.Size(119, 15);
+            this.lblCodigoReserva.TabIndex = 0;
+            this.lblCodigoReserva.Text = "Código vale reserva:";
+            // 
+            // lblSubtitulo
+            // 
+            this.lblSubtitulo.AutoSize = true;
+            this.lblSubtitulo.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblSubtitulo.ForeColor = System.Drawing.Color.DimGray;
+            this.lblSubtitulo.Location = new System.Drawing.Point(22, 48);
+            this.lblSubtitulo.Name = "lblSubtitulo";
+            this.lblSubtitulo.Size = new System.Drawing.Size(280, 17);
+            this.lblSubtitulo.TabIndex = 1;
+            this.lblSubtitulo.Text = "Haz doble clic en un producto para agregarlo al pedido.";
+            // 
+            // lblTitulo
+            // 
+            this.lblTitulo.AutoSize = true;
+            this.lblTitulo.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
+            this.lblTitulo.ForeColor = System.Drawing.Color.FromArgb(44, 24, 16);
+            this.lblTitulo.Location = new System.Drawing.Point(20, 16);
+            this.lblTitulo.Name = "lblTitulo";
+            this.lblTitulo.Size = new System.Drawing.Size(186, 30);
+            this.lblTitulo.TabIndex = 0;
+            this.lblTitulo.Text = "Registrar pedido";
+            // 
+            // pnlDerecha
+            // 
+            this.pnlDerecha.BackColor = System.Drawing.Color.White;
+            this.pnlDerecha.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlDerecha.Controls.Add(this.btnSeguirAgregando);
+            this.pnlDerecha.Controls.Add(this.btnGrabarPedido);
+            this.pnlDerecha.Controls.Add(this.btnQuitarItem);
+            this.pnlDerecha.Controls.Add(this.lblTotal);
+            this.pnlDerecha.Controls.Add(this.dgvPedido);
+            this.pnlDerecha.Controls.Add(this.lblPedidoActual);
+            this.pnlDerecha.Dock = System.Windows.Forms.DockStyle.Right;
+            this.pnlDerecha.Location = new System.Drawing.Point(760, 0);
+            this.pnlDerecha.Name = "pnlDerecha";
+            this.pnlDerecha.Padding = new System.Windows.Forms.Padding(18);
+            this.pnlDerecha.Size = new System.Drawing.Size(380, 650);
+            this.pnlDerecha.TabIndex = 1;
+            // 
+            // btnSeguirAgregando
+            // 
+            this.btnSeguirAgregando.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnSeguirAgregando.BackColor = System.Drawing.Color.White;
+            this.btnSeguirAgregando.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSeguirAgregando.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnSeguirAgregando.Location = new System.Drawing.Point(18, 585);
+            this.btnSeguirAgregando.Name = "btnSeguirAgregando";
+            this.btnSeguirAgregando.Size = new System.Drawing.Size(342, 40);
+            this.btnSeguirAgregando.TabIndex = 5;
+            this.btnSeguirAgregando.Text = "Seguir agregando";
+            this.btnSeguirAgregando.UseVisualStyleBackColor = false;
+            this.btnSeguirAgregando.Click += new System.EventHandler(this.btnSeguirAgregando_Click);
+            // 
+            // btnGrabarPedido
+            // 
+            this.btnGrabarPedido.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnGrabarPedido.BackColor = System.Drawing.Color.FromArgb(139, 30, 30);
+            this.btnGrabarPedido.FlatAppearance.BorderSize = 0;
+            this.btnGrabarPedido.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnGrabarPedido.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            this.btnGrabarPedido.ForeColor = System.Drawing.Color.White;
+            this.btnGrabarPedido.Location = new System.Drawing.Point(18, 535);
+            this.btnGrabarPedido.Name = "btnGrabarPedido";
+            this.btnGrabarPedido.Size = new System.Drawing.Size(342, 42);
+            this.btnGrabarPedido.TabIndex = 4;
+            this.btnGrabarPedido.Text = "Grabar y enviar a cocina";
+            this.btnGrabarPedido.UseVisualStyleBackColor = false;
+            this.btnGrabarPedido.Click += new System.EventHandler(this.btnGrabarPedido_Click);
+            // 
+            // btnQuitarItem
+            // 
+            this.btnQuitarItem.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnQuitarItem.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.btnQuitarItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnQuitarItem.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnQuitarItem.Location = new System.Drawing.Point(18, 456);
+            this.btnQuitarItem.Name = "btnQuitarItem";
+            this.btnQuitarItem.Size = new System.Drawing.Size(115, 30);
+            this.btnQuitarItem.TabIndex = 3;
+            this.btnQuitarItem.Text = "Quitar ítem";
+            this.btnQuitarItem.UseVisualStyleBackColor = false;
+            this.btnQuitarItem.Click += new System.EventHandler(this.btnQuitarItem_Click);
+            // 
+            // lblTotal
+            // 
+            this.lblTotal.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblTotal.AutoSize = true;
+            this.lblTotal.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.lblTotal.Location = new System.Drawing.Point(215, 495);
+            this.lblTotal.Name = "lblTotal";
+            this.lblTotal.Size = new System.Drawing.Size(122, 25);
+            this.lblTotal.TabIndex = 2;
+            this.lblTotal.Text = "Total: S/ 0.00";
+            // 
+            // dgvPedido
+            // 
+            this.dgvPedido.AllowUserToAddRows = false;
+            this.dgvPedido.AllowUserToDeleteRows = false;
+            this.dgvPedido.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvPedido.BackgroundColor = System.Drawing.Color.White;
+            this.dgvPedido.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvPedido.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colProducto,
             this.colCantidad,
             this.colPrecio,
             this.colSubtotal,
             this.colModificacion});
-            this.dgvDetallePedido.Location = new System.Drawing.Point(14, 80);
-            this.dgvDetallePedido.MultiSelect = false;
-            this.dgvDetallePedido.Name = "dgvDetallePedido";
-            this.dgvDetallePedido.ReadOnly = true;
-            this.dgvDetallePedido.RowHeadersVisible = false;
-            this.dgvDetallePedido.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvDetallePedido.Size = new System.Drawing.Size(506, 200);
-
+            this.dgvPedido.Location = new System.Drawing.Point(18, 56);
+            this.dgvPedido.Name = "dgvPedido";
+            this.dgvPedido.RowHeadersVisible = false;
+            this.dgvPedido.Size = new System.Drawing.Size(342, 390);
+            this.dgvPedido.TabIndex = 1;
+            // 
             // colProducto
+            // 
+            this.colProducto.DataPropertyName = "producto";
             this.colProducto.HeaderText = "Producto";
             this.colProducto.Name = "colProducto";
-            this.colProducto.ReadOnly = true;
-
+            // 
             // colCantidad
+            // 
+            this.colCantidad.DataPropertyName = "cantidad";
             this.colCantidad.HeaderText = "Cant.";
             this.colCantidad.Name = "colCantidad";
-            this.colCantidad.ReadOnly = true;
-
+            // 
             // colPrecio
-            this.colPrecio.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            // 
+            this.colPrecio.DataPropertyName = "precioUnitario";
             this.colPrecio.HeaderText = "Precio";
             this.colPrecio.Name = "colPrecio";
-            this.colPrecio.ReadOnly = true;
-
+            // 
             // colSubtotal
-            this.colSubtotal.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            // 
+            this.colSubtotal.DataPropertyName = "subtotal";
             this.colSubtotal.HeaderText = "Subtotal";
             this.colSubtotal.Name = "colSubtotal";
-            this.colSubtotal.ReadOnly = true;
-
+            // 
             // colModificacion
+            // 
+            this.colModificacion.DataPropertyName = "modificacion";
             this.colModificacion.HeaderText = "Modificación";
             this.colModificacion.Name = "colModificacion";
-            this.colModificacion.ReadOnly = true;
-
-            // lblTotal
-            this.lblTotal.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblTotal.Location = new System.Drawing.Point(300, 290);
-            this.lblTotal.Name = "lblTotal";
-            this.lblTotal.Size = new System.Drawing.Size(220, 20);
-            this.lblTotal.Text = "Total: S/ 115.00";
-            this.lblTotal.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-
-            // btnQuitarItem
-            this.btnQuitarItem.Location = new System.Drawing.Point(14, 302);
-            this.btnQuitarItem.Name = "btnQuitarItem";
-            this.btnQuitarItem.Size = new System.Drawing.Size(110, 26);
-            this.btnQuitarItem.Text = "Quitar ítem";
-            this.btnQuitarItem.UseVisualStyleBackColor = true;
-            this.btnQuitarItem.Click += new System.EventHandler(this.btnQuitarItem_Click);
-
-            // btnModificarItem
-            this.btnModificarItem.Location = new System.Drawing.Point(132, 302);
-            this.btnModificarItem.Name = "btnModificarItem";
-            this.btnModificarItem.Size = new System.Drawing.Size(130, 26);
-            this.btnModificarItem.Text = "Modificar ítem";
-            this.btnModificarItem.UseVisualStyleBackColor = true;
-            this.btnModificarItem.Click += new System.EventHandler(this.btnModificarItem_Click);
-
-            // grpCarta
-            this.grpCarta.Controls.Add(this.lblCategoria);
-            this.grpCarta.Controls.Add(this.cboCategoria);
-            this.grpCarta.Controls.Add(this.lblBuscar);
-            this.grpCarta.Controls.Add(this.txtBuscar);
-            this.grpCarta.Controls.Add(this.dgvCarta);
-            this.grpCarta.Controls.Add(this.lblCantidad);
-            this.grpCarta.Controls.Add(this.nudCantidad);
-            this.grpCarta.Controls.Add(this.lblModificacion);
-            this.grpCarta.Controls.Add(this.txtModificacion);
-            this.grpCarta.Controls.Add(this.btnAgregar);
-            this.grpCarta.Location = new System.Drawing.Point(12, 364);
-            this.grpCarta.Name = "grpCarta";
-            this.grpCarta.Size = new System.Drawing.Size(1066, 270);
-            this.grpCarta.TabStop = false;
-            this.grpCarta.Text = "Carta de productos";
-
-            // lblCategoria
-            this.lblCategoria.AutoSize = true;
-            this.lblCategoria.Location = new System.Drawing.Point(14, 30);
-            this.lblCategoria.Name = "lblCategoria";
-            this.lblCategoria.Text = "Categoría:";
-
-            // cboCategoria
-            this.cboCategoria.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboCategoria.FormattingEnabled = true;
-            this.cboCategoria.Location = new System.Drawing.Point(84, 27);
-            this.cboCategoria.Name = "cboCategoria";
-            this.cboCategoria.Size = new System.Drawing.Size(170, 23);
-            this.cboCategoria.SelectedIndexChanged += new System.EventHandler(this.cboCategoria_SelectedIndexChanged);
-
-            // lblBuscar
-            this.lblBuscar.AutoSize = true;
-            this.lblBuscar.Location = new System.Drawing.Point(276, 30);
-            this.lblBuscar.Name = "lblBuscar";
-            this.lblBuscar.Text = "Buscar:";
-
-            // txtBuscar
-            this.txtBuscar.Location = new System.Drawing.Point(328, 27);
-            this.txtBuscar.Name = "txtBuscar";
-            this.txtBuscar.Size = new System.Drawing.Size(220, 23);
-            this.txtBuscar.TextChanged += new System.EventHandler(this.txtBuscar_TextChanged);
-
-            // dgvCarta
-            this.dgvCarta.AllowUserToAddRows = false;
-            this.dgvCarta.AllowUserToDeleteRows = false;
-            this.dgvCarta.AllowUserToResizeRows = false;
-            this.dgvCarta.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvCarta.BackgroundColor = System.Drawing.Color.White;
-            this.dgvCarta.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.dgvCarta.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvCarta.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.colCartaProducto,
-            this.colCartaCategoria,
-            this.colCartaPrecio});
-            this.dgvCarta.Location = new System.Drawing.Point(14, 62);
-            this.dgvCarta.MultiSelect = false;
-            this.dgvCarta.Name = "dgvCarta";
-            this.dgvCarta.ReadOnly = true;
-            this.dgvCarta.RowHeadersVisible = false;
-            this.dgvCarta.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvCarta.Size = new System.Drawing.Size(1038, 150);
-
-            // colCartaProducto
-            this.colCartaProducto.HeaderText = "Producto";
-            this.colCartaProducto.Name = "colCartaProducto";
-            this.colCartaProducto.ReadOnly = true;
-
-            // colCartaCategoria
-            this.colCartaCategoria.HeaderText = "Categoría";
-            this.colCartaCategoria.Name = "colCartaCategoria";
-            this.colCartaCategoria.ReadOnly = true;
-
-            // colCartaPrecio
-            this.colCartaPrecio.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.colCartaPrecio.HeaderText = "Precio";
-            this.colCartaPrecio.Name = "colCartaPrecio";
-            this.colCartaPrecio.ReadOnly = true;
-
-            // lblCantidad
-            this.lblCantidad.AutoSize = true;
-            this.lblCantidad.Location = new System.Drawing.Point(560, 229);
-            this.lblCantidad.Name = "lblCantidad";
-            this.lblCantidad.Text = "Cantidad:";
-
-            // nudCantidad
-            this.nudCantidad.Location = new System.Drawing.Point(626, 226);
-            this.nudCantidad.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            this.nudCantidad.Name = "nudCantidad";
-            this.nudCantidad.Size = new System.Drawing.Size(60, 23);
-            this.nudCantidad.Value = new decimal(new int[] { 1, 0, 0, 0 });
-
-            // lblModificacion
-            this.lblModificacion.AutoSize = true;
-            this.lblModificacion.Location = new System.Drawing.Point(700, 229);
-            this.lblModificacion.Name = "lblModificacion";
-            this.lblModificacion.Text = "Modificación:";
-
-            // txtModificacion
-            this.txtModificacion.Location = new System.Drawing.Point(784, 226);
-            this.txtModificacion.Name = "txtModificacion";
-            this.txtModificacion.Size = new System.Drawing.Size(150, 23);
-
-            // btnAgregar
-            this.btnAgregar.Location = new System.Drawing.Point(944, 225);
-            this.btnAgregar.Name = "btnAgregar";
-            this.btnAgregar.Size = new System.Drawing.Size(108, 26);
-            this.btnAgregar.Text = "Agregar al pedido";
-            this.btnAgregar.UseVisualStyleBackColor = true;
-            this.btnAgregar.Click += new System.EventHandler(this.btnAgregar_Click);
-
-            // lblEstadoTitulo
-            this.lblEstadoTitulo.AutoSize = true;
-            this.lblEstadoTitulo.Location = new System.Drawing.Point(14, 656);
-            this.lblEstadoTitulo.Name = "lblEstadoTitulo";
-            this.lblEstadoTitulo.Text = "Estado:";
-
-            // lblEstadoValor
-            this.lblEstadoValor.AutoSize = true;
-            this.lblEstadoValor.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblEstadoValor.Location = new System.Drawing.Point(62, 656);
-            this.lblEstadoValor.Name = "lblEstadoValor";
-            this.lblEstadoValor.Text = "Registrado";
-
-            // btnAnularPedido
-            this.btnAnularPedido.Location = new System.Drawing.Point(580, 650);
-            this.btnAnularPedido.Name = "btnAnularPedido";
-            this.btnAnularPedido.Size = new System.Drawing.Size(120, 28);
-            this.btnAnularPedido.Text = "Anular pedido";
-            this.btnAnularPedido.UseVisualStyleBackColor = true;
-            this.btnAnularPedido.Click += new System.EventHandler(this.btnAnularPedido_Click);
-
-            // btnEnviarCocina
-            this.btnEnviarCocina.Location = new System.Drawing.Point(708, 650);
-            this.btnEnviarCocina.Name = "btnEnviarCocina";
-            this.btnEnviarCocina.Size = new System.Drawing.Size(140, 28);
-            this.btnEnviarCocina.Text = "Enviar a cocina";
-            this.btnEnviarCocina.UseVisualStyleBackColor = true;
-            this.btnEnviarCocina.Click += new System.EventHandler(this.btnEnviarCocina_Click);
-
-            // btnNuevoPedido
-            this.btnNuevoPedido.Location = new System.Drawing.Point(856, 650);
-            this.btnNuevoPedido.Name = "btnNuevoPedido";
-            this.btnNuevoPedido.Size = new System.Drawing.Size(110, 28);
-            this.btnNuevoPedido.Text = "Nuevo pedido";
-            this.btnNuevoPedido.UseVisualStyleBackColor = true;
-            this.btnNuevoPedido.Click += new System.EventHandler(this.btnNuevoPedido_Click);
-
-            // btnCerrar
-            this.btnCerrar.Location = new System.Drawing.Point(974, 650);
-            this.btnCerrar.Name = "btnCerrar";
-            this.btnCerrar.Size = new System.Drawing.Size(96, 28);
-            this.btnCerrar.Text = "Cerrar";
-            this.btnCerrar.UseVisualStyleBackColor = true;
-            this.btnCerrar.Click += new System.EventHandler(this.btnCerrar_Click);
-
-            // ssEstado
-            this.ssEstado.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.tsslListo,
-            this.tsslUsuario});
-            this.ssEstado.Location = new System.Drawing.Point(0, 698);
-            this.ssEstado.Name = "ssEstado";
-            this.ssEstado.Size = new System.Drawing.Size(1090, 22);
-
-            // tsslListo
-            this.tsslListo.Name = "tsslListo";
-            this.tsslListo.Spring = true;
-            this.tsslListo.Text = "Listo";
-            this.tsslListo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-
-            // tsslUsuario
-            this.tsslUsuario.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
-            this.tsslUsuario.Name = "tsslUsuario";
-            this.tsslUsuario.Text = "Usuario: Mesero – Lucía Huamán · 12/11/2026 19:41";
-
-            // frmVentaPedido
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            // 
+            // lblPedidoActual
+            // 
+            this.lblPedidoActual.AutoSize = true;
+            this.lblPedidoActual.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
+            this.lblPedidoActual.ForeColor = System.Drawing.Color.FromArgb(44, 24, 16);
+            this.lblPedidoActual.Location = new System.Drawing.Point(18, 18);
+            this.lblPedidoActual.Name = "lblPedidoActual";
+            this.lblPedidoActual.Size = new System.Drawing.Size(132, 25);
+            this.lblPedidoActual.TabIndex = 0;
+            this.lblPedidoActual.Text = "Pedido actual";
+            // 
+            // Venta_a_Pedido
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
-            this.ClientSize = new System.Drawing.Size(1090, 720);
-            this.Controls.Add(this.ssEstado);
-            this.Controls.Add(this.btnCerrar);
-            this.Controls.Add(this.btnNuevoPedido);
-            this.Controls.Add(this.btnEnviarCocina);
-            this.Controls.Add(this.btnAnularPedido);
-            this.Controls.Add(this.lblEstadoValor);
-            this.Controls.Add(this.lblEstadoTitulo);
-            this.Controls.Add(this.grpCarta);
-            this.Controls.Add(this.grpPedido);
-            this.Controls.Add(this.grpReserva);
-            this.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.Name = "frmVentaPedido";
+            this.ClientSize = new System.Drawing.Size(1140, 650);
+            this.Controls.Add(this.pnlIzquierda);
+            this.Controls.Add(this.pnlDerecha);
+            this.Name = "Venta_a_Pedido";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Venta a pedido – La Estampida";
-            this.Load += new System.EventHandler(this.frmVentaPedido_Load);
-            this.grpReserva.ResumeLayout(false);
-            this.grpReserva.PerformLayout();
-            this.grpPedido.ResumeLayout(false);
-            this.grpPedido.PerformLayout();
-            this.grpCarta.ResumeLayout(false);
-            this.grpCarta.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvMesasLibres)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvDetallePedido)).EndInit();
+            this.Text = "Venta a pedido - La Estampida";
+            this.Load += new System.EventHandler(this.VentaPedido_Load);
+            this.pnlIzquierda.ResumeLayout(false);
+            this.pnlIzquierda.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCarta)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudCantidad)).EndInit();
+            this.pnlSuperiorReserva.ResumeLayout(false);
+            this.pnlSuperiorReserva.PerformLayout();
+            this.pnlDerecha.ResumeLayout(false);
+            this.pnlDerecha.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPedido)).EndInit();
             this.ResumeLayout(false);
-            this.PerformLayout();
         }
 
         #endregion
 
-        private System.Windows.Forms.GroupBox grpReserva;
-        private System.Windows.Forms.Label lblCodigoVale;
-        private System.Windows.Forms.TextBox txtCodigoVale;
+        private System.Windows.Forms.Panel pnlIzquierda;
+        private System.Windows.Forms.Label lblTitulo;
+        private System.Windows.Forms.Label lblSubtitulo;
+        private System.Windows.Forms.Panel pnlSuperiorReserva;
+        private System.Windows.Forms.Label lblCodigoReserva;
+        private System.Windows.Forms.TextBox txtCodigoReserva;
         private System.Windows.Forms.Button btnValidarReserva;
-        private System.Windows.Forms.Label lblClienteTitulo;
-        private System.Windows.Forms.Label lblClienteValor;
-        private System.Windows.Forms.Label lblMesaTitulo;
-        private System.Windows.Forms.Label lblMesaValor;
-        private System.Windows.Forms.Label lblComensalesTitulo;
-        private System.Windows.Forms.Label lblComensalesValor;
-        private System.Windows.Forms.Label lblFechaTitulo;
-        private System.Windows.Forms.Label lblFechaValor;
-        private System.Windows.Forms.Label lblReservaTitulo;
-        private System.Windows.Forms.Label lblReservaValor;
-        private System.Windows.Forms.Label lblSinReserva;
-        private System.Windows.Forms.DataGridView dgvMesasLibres;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colMesa;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colCapacidad;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colUbicacion;
-        private System.Windows.Forms.Button btnUsarMesa;
-        private System.Windows.Forms.GroupBox grpPedido;
-        private System.Windows.Forms.Label lblPedidoTitulo;
-        private System.Windows.Forms.Label lblPedidoValor;
-        private System.Windows.Forms.Label lblMeseroTitulo;
-        private System.Windows.Forms.Label lblMeseroValor;
-        private System.Windows.Forms.Label lblMesaPedidoTitulo;
-        private System.Windows.Forms.Label lblMesaPedidoValor;
-        private System.Windows.Forms.Label lblHoraTitulo;
-        private System.Windows.Forms.Label lblHoraValor;
-        private System.Windows.Forms.DataGridView dgvDetallePedido;
+        private System.Windows.Forms.Label lblMesaLibre;
+        private System.Windows.Forms.ComboBox cmbMesasLibres;
+        private System.Windows.Forms.Label lblEstadoReservaMesa;
+        private System.Windows.Forms.Label lblFiltroCat;
+        private System.Windows.Forms.ComboBox cmbCategoria;
+        private System.Windows.Forms.DataGridView dgvCarta;
+        private System.Windows.Forms.Panel pnlDerecha;
+        private System.Windows.Forms.Label lblPedidoActual;
+        private System.Windows.Forms.DataGridView dgvPedido;
         private System.Windows.Forms.DataGridViewTextBoxColumn colProducto;
         private System.Windows.Forms.DataGridViewTextBoxColumn colCantidad;
         private System.Windows.Forms.DataGridViewTextBoxColumn colPrecio;
@@ -633,29 +389,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colModificacion;
         private System.Windows.Forms.Label lblTotal;
         private System.Windows.Forms.Button btnQuitarItem;
-        private System.Windows.Forms.Button btnModificarItem;
-        private System.Windows.Forms.GroupBox grpCarta;
-        private System.Windows.Forms.Label lblCategoria;
-        private System.Windows.Forms.ComboBox cboCategoria;
-        private System.Windows.Forms.Label lblBuscar;
-        private System.Windows.Forms.TextBox txtBuscar;
-        private System.Windows.Forms.DataGridView dgvCarta;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colCartaProducto;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colCartaCategoria;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colCartaPrecio;
-        private System.Windows.Forms.Label lblCantidad;
-        private System.Windows.Forms.NumericUpDown nudCantidad;
-        private System.Windows.Forms.Label lblModificacion;
-        private System.Windows.Forms.TextBox txtModificacion;
-        private System.Windows.Forms.Button btnAgregar;
-        private System.Windows.Forms.Label lblEstadoTitulo;
-        private System.Windows.Forms.Label lblEstadoValor;
-        private System.Windows.Forms.Button btnAnularPedido;
-        private System.Windows.Forms.Button btnEnviarCocina;
-        private System.Windows.Forms.Button btnNuevoPedido;
-        private System.Windows.Forms.Button btnCerrar;
-        private System.Windows.Forms.StatusStrip ssEstado;
-        private System.Windows.Forms.ToolStripStatusLabel tsslListo;
-        private System.Windows.Forms.ToolStripStatusLabel tsslUsuario;
+        private System.Windows.Forms.Button btnGrabarPedido;
+        private System.Windows.Forms.Button btnSeguirAgregando;
     }
 }

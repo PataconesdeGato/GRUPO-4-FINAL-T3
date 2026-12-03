@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using CAPA_DATOS_;
 using CAPA_ENTDIDAD_;
@@ -94,6 +95,19 @@ namespace CAPA_LOGICA_
                 throw new Exception("Reserva no válida.");
 
             datReserva.Instancia.AnularReserva(idReserva);
+        }
+
+        public DataRow ValidarReservaPorCodigoParaVenta(string codigoVale)
+        {
+            if (string.IsNullOrWhiteSpace(codigoVale))
+                throw new ArgumentException("Ingrese el código de vale de la reserva.");
+            DataRow row = datReserva.Instancia.BuscarReservaPorCodigoParaVenta(codigoVale);
+            if (row == null)
+                throw new Exception("No se encontró ninguna reserva con ese código de vale.");
+            string estado = row["estado"].ToString();
+            if (estado != "Registrada")
+                throw new Exception($"La reserva {codigoVale} no está vigente (estado actual: {estado}).");
+            return row;
         }
 
         #endregion metodos

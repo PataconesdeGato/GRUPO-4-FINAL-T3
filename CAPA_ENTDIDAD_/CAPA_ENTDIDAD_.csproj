@@ -53,6 +53,17 @@
     <Compile Include="entReservaMesaDia.cs" />
     <Compile Include="ent_Categoria_Productos.cs" />
     <Compile Include="ent_Categori_Insumos.cs" />
+    <Compile Include="ent_Preparacion.cs" />
+    <Compile Include="ent_PrePreparacion.cs" />
+    <Compile Include="entReserva.cs" />
+    <Compile Include="entReservaMesaDia.cs" />
+    <Compile Include="entMesaEstado.cs" />
+    <Compile Include="entPedido.cs" />
+    <Compile Include="entOrdenCompra.cs" />
+    <Compile Include="entIngresoInsumos.cs" />
+    <Compile Include="entSalidaInsumos.cs" />
+    <Compile Include="entInventarioFisico.cs" />
+    <Compile Include="entAjusteInventario.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

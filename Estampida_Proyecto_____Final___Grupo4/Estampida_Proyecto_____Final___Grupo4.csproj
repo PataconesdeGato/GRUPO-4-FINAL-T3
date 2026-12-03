@@ -67,6 +67,18 @@
     <Compile Include="CategoriaInsumos1.Designer.cs">
       <DependentUpon>CategoriaInsumos1.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmPreparacion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPreparacion.Designer.cs">
+      <DependentUpon>frmPreparacion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmPrePreparaciones.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPrePreparaciones.Designer.cs">
+      <DependentUpon>frmPrePreparaciones.cs</DependentUpon>
+    </Compile>
     <Compile Include="Insumos1.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -121,6 +133,73 @@
     <Compile Include="ReservaMesa.Designer.cs">
       <DependentUpon>ReservaMesa.cs</DependentUpon>
     </Compile>
+    <Compile Include="Venta_a_Pedido.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Venta_a_Pedido.Designer.cs">
+      <DependentUpon>Venta_a_Pedido.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ModificarProductoForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModificarProductoForm.Designer.cs">
+      <DependentUpon>ModificarProductoForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmMantenedorProveedor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMantenedorProveedor.Designer.cs">
+      <DependentUpon>frmMantenedorProveedor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmAbastecimiento.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAbastecimiento.Designer.cs">
+      <DependentUpon>frmAbastecimiento.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmOrdenCompra.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmOrdenCompra.Designer.cs">
+      <DependentUpon>frmOrdenCompra.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmIngresoInsumos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmIngresoInsumos.Designer.cs">
+      <DependentUpon>frmIngresoInsumos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmModuloSalidaInsumos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmModuloSalidaInsumos.Designer.cs">
+      <DependentUpon>frmModuloSalidaInsumos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmSolicitudInsumos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSolicitudInsumos.Designer.cs">
+      <DependentUpon>frmSolicitudInsumos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmSalidaInsumos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSalidaInsumos.Designer.cs">
+      <DependentUpon>frmSalidaInsumos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Inventario_Fisico.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Inventario_Fisico.Designer.cs">
+      <DependentUpon>Inventario_Fisico.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmAjusteInventario.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAjusteInventario.Designer.cs">
+      <DependentUpon>frmAjusteInventario.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UITheme.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Insumos1.resx">
@@ -150,9 +229,6 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="ReservaMesa.resx">
-      <DependentUpon>ReservaMesa.cs</DependentUpon>
-    </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

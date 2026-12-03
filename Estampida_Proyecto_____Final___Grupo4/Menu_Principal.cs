@@ -16,6 +16,36 @@ namespace Estampida_Proyecto_____Final___Grupo4
         {
             InitializeComponent();
             OcultarSubMenus();
+<<<<<<< Updated upstream
+=======
+            MejorarEsteticaMenu();
+        }
+
+        private void MejorarEsteticaMenu()
+        {
+            this.BackColor = UITheme.FondoCrema;
+            pnlHeader.BackColor = UITheme.CafeOscuro;
+            lblTitulo.Text = "LA ESTAMPIDA  ·  Gestión Operativa";
+
+            foreach (Control c in groupBox1.Controls)
+            {
+                if (c is Button btn)
+                {
+                    btn.BackColor = Color.White;
+                    btn.ForeColor = UITheme.CafeOscuro;
+                    btn.FlatStyle = FlatStyle.Flat;
+                    btn.FlatAppearance.BorderColor = UITheme.BordeSuave;
+                    btn.FlatAppearance.BorderSize = 1;
+                    btn.FlatAppearance.MouseOverBackColor = UITheme.SeleccionSuave;
+                }
+            }
+        }
+
+        private void AbrirFormulario(Form ventana, bool ocultarMenu = false)
+        {
+            ventana.Show();
+            if (ocultarMenu) this.Hide();
+>>>>>>> Stashed changes
         }
 
         // --- LÓGICA DE MENÚS DESPLEGABLES ---
